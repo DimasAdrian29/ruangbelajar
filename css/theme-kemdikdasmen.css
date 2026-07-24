@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --brand-blue: #2563eb;
+  --brand-blue-deep: #1d4ed8;
+  --brand-blue-ink: #0f172a;
+  --brand-blue-soft: #dbeafe;
+  --brand-sky: #06b6d4;
+  --brand-mint: #22c55e;
+  --brand-gold: #f59e0b;
+  --brand-gold-deep: #b45309;
+  --brand-gold-soft: #fff7ed;
+  --brand-cream: #f8fafc;
+  --bg-main: #f6f8fb;
+  --bg-soft: #eef4ff;
+  --bg-panel: rgba(255, 255, 255, 0.94);
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-card-soft: #f8fafc;
+  --panel-wrap: rgba(255, 255, 255, 0.92);
+  --panel-dark: #ffffff;
+  --field-bg: #ffffff;
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(37, 99, 235, 0.35);
+  --text-main: #0f172a;
+  --text-soft: #334155;
+  --text-muted: #64748b;
+  --accent: var(--brand-blue);
+  --accent-strong: var(--brand-blue-deep);
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent-gold-soft: rgba(245, 158, 11, 0.16);
+  --blue: var(--brand-blue);
+  --violet: #7c3aed;
+  --cyan: var(--brand-sky);
+  --sunset: var(--brand-gold);
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --shadow-main: 0 24px 80px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.16);
+  --shadow-card: 0 16px 38px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 22px 46px rgba(37, 99, 235, 0.16);
+  --font-body: 'Nunito Sans', 'Segoe UI', Arial, sans-serif;
+  --font-heading: 'Nunito Sans', 'Segoe UI', Arial, sans-serif;
+  --body-pattern:
+    radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.14), transparent 24%),
+    radial-gradient(circle at 86% 10%, rgba(6, 182, 212, 0.16), transparent 22%),
+    radial-gradient(circle at 84% 88%, rgba(245, 158, 11, 0.13), transparent 24%),
+    linear-gradient(135deg, rgba(34, 197, 94, 0.08), transparent 30%);
+}
+
+*::selection {
+  background: rgba(37, 99, 235, 0.18);
+  color: var(--text-main);
+}

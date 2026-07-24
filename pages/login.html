@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Ruang Belajar</title>
+
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="login-page">
+  <div class="auth-shell">
+    <section class="auth-visual">
+      <div class="visual-top-icon">
+        <i class="fa-solid fa-school-flag"></i>
+      </div>
+
+      <p class="visual-label">Pendidikan Bermutu untuk Semua</p>
+
+      <h1>Masuk ke portal belajar coding yang lebih rapi, terarah, dan bernuansa institusi pendidikan.</h1>
+      <p class="visual-copy">
+        Platform pembelajaran sekolah untuk siswa dan guru dalam mengakses materi,
+        tugas, quiz, dan pendamping belajar digital dalam satu alur yang konsisten.
+      </p>
+
+      <div class="visual-metrics" aria-label="Ringkasan fitur portal">
+        <span><strong>Materi</strong> Coding terstruktur</span>
+        <span><strong>Progress</strong> Tersimpan server</span>
+        <span><strong>AI</strong> Khusus coding</span>
+      </div>
+
+      <div class="visual-features">
+        <article class="visual-feature">
+          <div class="feature-icon">
+            <i class="fa-solid fa-bars-progress"></i>
+          </div>
+          <h3>Progress Pembelajaran</h3>
+          <p>Pantau capaian materi, tugas, dan quiz dalam satu dashboard yang tertata.</p>
+        </article>
+
+        <article class="visual-feature">
+          <div class="feature-icon">
+            <i class="fa-regular fa-message"></i>
+          </div>
+          <h3>Pendamping Belajar</h3>
+          <p>Diskusikan konsep coding, debugging, dan latihan logika dengan lebih cepat.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="panel-menu">
+        <i class="fa-solid fa-ellipsis"></i>
+      </div>
+
+      <div class="panel-header">
+        <i class="fa-solid fa-building-columns"></i>
+        <span>Portal Pembelajaran</span>
+      </div>
+
+      <h2>Login Akun</h2>
+      <p class="panel-copy">Pilih peran, lalu masuk untuk melanjutkan pembelajaran atau mengelola kelas.</p>
+
+      <div class="role-switch">
+        <button type="button" class="role-btn active" data-role="siswa">Siswa</button>
+        <button type="button" class="role-btn" data-role="guru">Guru</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label class="form-label" for="loginUsername">Username</label>
+        <div class="input-group">
+          <span class="input-icon">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <input
+            type="text"
+            id="loginUsername"
+            name="loginUsername"
+            placeholder="Masukkan username"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <label class="form-label" for="loginPassword">Password</label>
+        <div class="input-group">
+          <span class="input-icon">
+            <i class="fa-solid fa-lock"></i>
+          </span>
+          <input
+            type="password"
+            id="loginPassword"
+            name="loginPassword"
+            placeholder="Masukkan password"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            type="button"
+            class="input-action toggle-password"
+            data-target="loginPassword"
+            aria-label="Tampilkan password"
+            aria-pressed="false"
+          >
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+
+        <div class="form-meta">
+          <label class="remember-check">
+            <input type="checkbox" name="remember">
+            <span>Ingat saya</span>
+          </label>
+
+          <a href="forgot-password.html" class="helper-link">Lupa password?</a>
+        </div>
+
+        <button class="submit-btn" type="submit">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          <span>Login</span>
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Belum punya akun? <a href="register.html">Daftar sekarang</a>
+      </p>
+    </section>
+  </div>
+
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/auth-client.js"></script>
+  <script src="../controller/demo-users.js"></script>
+  <script src="../controller/controller-login.js"></script>
+</body>
+</html>

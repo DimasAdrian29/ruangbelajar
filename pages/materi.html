@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Digital Informatika | Materi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/materi.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+</head>
+<body class="dashboard-page dashboard-siswa modern-learning-dashboard student-feature-page student-materi-page">
+  <div class="app-shell">
+    <aside class="sidebar learning-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark"><i class="fa-solid fa-code"></i></span>
+        <div>
+          <h2>Modul Digital</h2>
+          <p>Informatika</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard-siswa.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a class="nav-link active" href="materi.html"><i class="fa-solid fa-book-open"></i><span>Materi</span></a>
+        <a class="nav-link" href="tugas.html"><i class="fa-solid fa-pen-to-square"></i><span>Tugas</span></a>
+        <a class="nav-link" href="quiz.html"><i class="fa-solid fa-circle-question"></i><span>Quiz</span></a>
+        <a class="nav-link" href="chatbot.html"><i class="fa-solid fa-robot"></i><span>Chatbot AI</span></a>
+      </nav>
+
+      <div class="sidebar-card level-card">
+        <div class="level-card-head">
+          <span><i class="fa-solid fa-book-open-reader"></i></span>
+          <div>
+            <p>Fokus Belajar</p>
+            <h3>JavaScript DOM</h3>
+          </div>
+        </div>
+        <div class="progress-track"><span class="progress-fill" style="width: 62%;"></span></div>
+        <p>Lanjutkan topik interaktif agar latihan berikutnya lebih mudah.</p>
+        <a class="btn btn-soft" href="chatbot.html">Tanya Chatbot <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <div class="sidebar-card badge-promo-card">
+        <span class="badge-promo-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <div>
+          <p>Buka materi, baca ringkasan, lalu tanya isi materi langsung ke chatbot.</p>
+          <a href="quiz.html">Latihan Quiz <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content learning-main">
+      <header class="topbar learning-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Katalog Materi</h1>
+            <p>Materi yang diunggah guru tersedia di sini untuk dipelajari mandiri dan dicatat sebagai progres belajar.</p>
+          </div>
+        </div>
+
+        <form class="topbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Cari HTML, CSS, JavaScript..." aria-label="Cari materi">
+        </form>
+
+        <div class="topbar-right">
+          <button class="notification-btn" type="button" aria-label="Notifikasi">
+            <i class="fa-regular fa-bell"></i>
+            <span></span>
+          </button>
+          <details class="profile-dropdown">
+            <summary class="profile-chip">
+              <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile">
+              <div>
+                <strong>Zidan</strong>
+                <span>Siswa</span>
+              </div>
+              <i class="fa-solid fa-chevron-down profile-caret"></i>
+            </summary>
+            <div class="profile-dropdown-menu always-show-profile">
+              <div class="profile-card">
+                <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile" class="profile-avatar-large">
+                <div class="profile-info">
+                  <strong class="profile-name">Zidan</strong>
+                  <span class="profile-role">Siswa</span>
+                  <span class="profile-email">zidan@email.com</span>
+                </div>
+                <button class="btn btn-danger profile-logout-btn" id="profileLogoutBtnSiswa"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <div class="feature-layout">
+        <section class="learning-primary">
+          <section class="learning-hero feature-hero materi-feature-hero">
+            <div class="learning-hero-copy">
+              <span class="hero-pill">Materi Informatika</span>
+              <h2>Belajar mandiri dari materi kurikulum yang sudah tersedia di sistem.</h2>
+              <p>Setelah guru mengunggah materi, siswa dapat membuka detail, membaca ringkasan, mengakses file/link, lalu meminta AI menjelaskan isi materi dengan bahasa sederhana.</p>
+              <div class="hero-actions">
+                <a href="#materiList" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Lihat Materi</a>
+                <a href="chatbot.html" class="btn btn-soft">Chatbot AI</a>
+              </div>
+            </div>
+            <div class="learning-hero-visual" aria-hidden="true">
+              <span class="hero-code-card"><i class="fa-solid fa-book-open-reader"></i></span>
+              <span class="hero-ui-card"><i class="fa-brands fa-html5"></i><i class="fa-brands fa-css3-alt"></i></span>
+              <span class="hero-student-avatar"><i class="fa-solid fa-user-graduate"></i></span>
+              <span class="hero-laptop"><i class="fa-solid fa-laptop-code"></i></span>
+            </div>
+          </section>
+
+          <section class="stats-grid feature-stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-book-open"></i></div>
+              <div>
+                <p>Materi aktif</p>
+                <h3 id="studentMateriTotal">0</h3>
+                <span id="studentMateriTotalMeta">Siap dipelajari minggu ini</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon violet"><i class="fa-solid fa-circle-check"></i></div>
+              <div>
+                <p>Sudah dipelajari</p>
+                <h3 id="studentMateriRead">0</h3>
+                <span id="studentMateriReadMeta">Buka materi untuk menaikkan progress</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon cyan"><i class="fa-solid fa-bolt"></i></div>
+              <div>
+                <p>Progress materi</p>
+                <h3 id="studentMateriProgress">0%</h3>
+                <span id="studentMateriProgressMeta">Belum ada materi selesai</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="learning-panel feature-table-panel">
+            <div class="section-head search-head">
+              <div>
+                <h2>Pilih bab pembelajaran yang ingin dipelajari siswa</h2>
+                <p>Topik kurikulum dan materi unggahan guru siap dibaca sesuai kebutuhan belajarmu.</p>
+              </div>
+              <div class="search-inline search-wide">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="materiSearch" type="text" placeholder="Cari materi, misal HTML, CSS, JavaScript">
+              </div>
+            </div>
+
+            <div class="materi-chapter-grid" id="materiList">
+              <!-- Data materi akan dirender oleh JS -->
+            </div>
+          </section>
+        </section>
+
+        <aside class="learning-rail feature-rail">
+          <section class="learning-panel feature-guide-card">
+            <span class="guide-icon blue"><i class="fa-solid fa-route"></i></span>
+            <h2>Alur Belajar</h2>
+            <ol>
+              <li>Buka detail materi.</li>
+              <li>Baca ringkasan dan lampiran.</li>
+              <li>Tanyakan bagian sulit ke AI materi.</li>
+              <li>Aktivitasmu otomatis menjadi progres belajar.</li>
+            </ol>
+          </section>
+
+          <section class="learning-panel badge-panel">
+            <div class="section-head compact">
+              <h2>Topik Kurikulum</h2>
+              <a href="quiz.html">Latihan</a>
+            </div>
+            <div class="badge-grid topic-badge-grid">
+              <article><span class="badge-token blue"><i class="fa-solid fa-diagram-project"></i></span><p>Algoritma</p></article>
+              <article><span class="badge-token green"><i class="fa-solid fa-sitemap"></i></span><p>Flowchart</p></article>
+              <article><span class="badge-token purple"><i class="fa-solid fa-list-ol"></i></span><p>Pseudocode</p></article>
+              <article><span class="badge-token orange"><i class="fa-brands fa-html5"></i></span><p>HTML</p></article>
+              <article><span class="badge-token purple"><i class="fa-brands fa-css3-alt"></i></span><p>CSS</p></article>
+              <article><span class="badge-token amber"><i class="fa-brands fa-js"></i></span><p>JavaScript</p></article>
+              <article><span class="badge-token green"><i class="fa-brands fa-python"></i></span><p>Python</p></article>
+              <article><span class="badge-token blue"><i class="fa-brands fa-php"></i></span><p>PHP</p></article>
+              <article><span class="badge-token amber"><i class="fa-brands fa-java"></i></span><p>Java</p></article>
+              <article><span class="badge-token green"><i class="fa-solid fa-database"></i></span><p>Database</p></article>
+              <article><span class="badge-token blue"><i class="fa-solid fa-server"></i></span><p>MySQL</p></article>
+            </div>
+          </section>
+
+          <section class="learning-panel ai-tip-panel">
+            <p>Chatbot Materi</p>
+            <h2>Penjelasan sederhana</h2>
+            <p>Di detail materi, AI menjawab berdasarkan ringkasan, catatan guru, dan file yang tersedia untuk materi tersebut.</p>
+            <a href="chatbot.html" class="btn btn-primary">Buka Chatbot AI</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/materi-pdf-utils.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/content-api-client.js"></script>
+  <script src="../controller/progress-api-client.js"></script>
+  <script src="../controller/script.js"></script>
+  <script src="../controller/materi-siswa.js"></script>
+  <script src="../controller/content-page-stats.js"></script>
+</body>
+</html>

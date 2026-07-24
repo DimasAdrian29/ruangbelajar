@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Digital Informatika | Chatbot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+</head>
+<body class="dashboard-page dashboard-siswa modern-learning-dashboard student-feature-page chatbot-ai-page">
+  <div class="app-shell">
+    <aside class="sidebar learning-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark"><i class="fa-solid fa-code"></i></span>
+        <div>
+          <h2>Modul Digital</h2>
+          <p>Informatika</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard-siswa.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="materi.html"><i class="fa-solid fa-book-open"></i><span>Materi</span></a>
+        <a class="nav-link" href="tugas.html"><i class="fa-solid fa-pen-to-square"></i><span>Tugas</span></a>
+        <a class="nav-link" href="quiz.html"><i class="fa-solid fa-circle-question"></i><span>Quiz</span></a>
+        <a class="nav-link active" href="chatbot.html"><i class="fa-solid fa-robot"></i><span>Chatbot AI</span></a>
+      </nav>
+
+      <div class="sidebar-card level-card">
+        <div class="level-card-head">
+          <span><i class="fa-solid fa-robot"></i></span>
+          <div>
+            <p>Mode Bantuan</p>
+            <h3>Chatbot AI</h3>
+          </div>
+        </div>
+        <div class="progress-track"><span class="progress-fill" style="width: 88%;"></span></div>
+        <p>Pendamping belajar untuk konsep, debugging, dan latihan coding.</p>
+        <a class="btn btn-soft" href="#chatbotComposerInput">Mulai Chat <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <div class="sidebar-card badge-promo-card">
+        <span class="badge-promo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <div>
+          <p>Tulis pertanyaan spesifik supaya jawaban AI lebih tepat.</p>
+          <a href="materi.html">Buka Materi <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content learning-main chatbot-main">
+      <header class="topbar learning-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Chatbot AI</h1>
+            <p>Tanya konsep, bedah error, minta contoh kode, dan susun langkah belajar.</p>
+          </div>
+        </div>
+
+        <form class="topbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Cari topik bantuan: HTML, CSS, DOM..." aria-label="Cari topik chatbot">
+        </form>
+
+        <div class="topbar-right">
+          <button class="btn btn-soft" type="button" id="chatbotNewSessionBtn">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Sesi Baru
+          </button>
+          <details class="profile-dropdown">
+            <summary class="profile-chip">
+              <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile">
+              <div>
+                <strong>Zidan</strong>
+                <span>Siswa</span>
+              </div>
+              <i class="fa-solid fa-chevron-down profile-caret"></i>
+            </summary>
+            <div class="profile-dropdown-menu always-show-profile">
+              <div class="profile-card">
+                <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile" class="profile-avatar-large">
+                <div class="profile-info">
+                  <strong class="profile-name">Zidan</strong>
+                  <span class="profile-role">Siswa</span>
+                  <span class="profile-email">zidan@email.com</span>
+                </div>
+                <button class="btn btn-danger profile-logout-btn" id="profileLogoutBtnSiswa"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section class="learning-hero chatbot-ai-hero">
+        <div class="learning-hero-copy">
+          <span class="hero-pill">Asisten Belajar Informatika</span>
+          <h2>Ruang bertanya paling cepat saat materi atau kode mulai bikin bingung.</h2>
+          <p>Chatbot AI membantu menjelaskan konsep, memberi contoh kode sederhana, memecah error, dan menyusun langkah belajar yang mudah diikuti.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-chatbot-starter="Tolong jelaskan topik HTML semantik dengan bahasa yang mudah dipahami siswa SMK.">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Coba Prompt
+            </button>
+            <button class="btn btn-soft" type="button" id="chatbotScrollToComposer">
+              <i class="fa-solid fa-keyboard"></i> Mulai Mengetik
+            </button>
+          </div>
+        </div>
+        <div class="learning-hero-visual chatbot-hero-visual" aria-hidden="true">
+          <span class="hero-code-card"><i class="fa-solid fa-robot"></i></span>
+          <span class="hero-ui-card"><i class="fa-solid fa-bug"></i><i class="fa-solid fa-code"></i></span>
+          <span class="hero-student-avatar"><i class="fa-solid fa-user-graduate"></i></span>
+          <span class="hero-laptop"><i class="fa-solid fa-terminal"></i></span>
+        </div>
+      </section>
+
+      <section class="chatbot-capability-grid ai-capability-grid">
+        <article class="chatbot-capability-card">
+          <span class="chatbot-capability-icon"><i class="fa-solid fa-bug"></i></span>
+          <h3>Debug lebih cepat</h3>
+          <p>Pecah error jadi langkah yang jelas, mulai dari membaca pesan error sampai saran perbaikan awal.</p>
+        </article>
+        <article class="chatbot-capability-card">
+          <span class="chatbot-capability-icon"><i class="fa-solid fa-code"></i></span>
+          <h3>Minta contoh kode</h3>
+          <p>Dapatkan contoh kecil yang mudah dipahami, cocok untuk materi kelas maupun latihan mandiri.</p>
+        </article>
+        <article class="chatbot-capability-card">
+          <span class="chatbot-capability-icon"><i class="fa-solid fa-route"></i></span>
+          <h3>Susun langkah belajar</h3>
+          <p>Kalau bingung mulai dari mana, AI bisa bantu urutkan belajar dari dasar sampai praktik.</p>
+        </article>
+      </section>
+
+      <section class="chatbot-workspace ai-chatbot-workspace">
+        <aside class="chatbot-side-column">
+          <article class="learning-panel chatbot-side-card">
+            <div class="section-head chatbot-card-head">
+              <div>
+                <h2>Mode Bantuan</h2>
+                <p>Pilih fokus sesi agar respons lebih tepat.</p>
+              </div>
+            </div>
+            <div class="chatbot-topic-grid">
+              <button class="chatbot-topic-btn is-active" type="button" data-chatbot-topic="html">
+                <span class="chatbot-topic-icon"><i class="fa-solid fa-code"></i></span>
+                <span class="chatbot-topic-copy">
+                  <strong>HTML Dasar</strong>
+                  <small>Struktur, tag, dan semantik</small>
+                </span>
+              </button>
+              <button class="chatbot-topic-btn" type="button" data-chatbot-topic="css">
+                <span class="chatbot-topic-icon"><i class="fa-solid fa-object-group"></i></span>
+                <span class="chatbot-topic-copy">
+                  <strong>CSS Responsive</strong>
+                  <small>Layout, spacing, dan media query</small>
+                </span>
+              </button>
+              <button class="chatbot-topic-btn" type="button" data-chatbot-topic="dom">
+                <span class="chatbot-topic-icon"><i class="fa-solid fa-bolt"></i></span>
+                <span class="chatbot-topic-copy">
+                  <strong>JavaScript DOM</strong>
+                  <small>Interaksi elemen dan event</small>
+                </span>
+              </button>
+              <button class="chatbot-topic-btn" type="button" data-chatbot-topic="debug">
+                <span class="chatbot-topic-icon"><i class="fa-solid fa-bug"></i></span>
+                <span class="chatbot-topic-copy">
+                  <strong>Debugging Error</strong>
+                  <small>Analisis masalah dan solusi awal</small>
+                </span>
+              </button>
+              <button class="chatbot-topic-btn" type="button" data-chatbot-topic="logic">
+                <span class="chatbot-topic-icon"><i class="fa-solid fa-diagram-project"></i></span>
+                <span class="chatbot-topic-copy">
+                  <strong>Logika Algoritma</strong>
+                  <small>Alur berpikir dan latihan dasar</small>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <article class="learning-panel chatbot-side-card">
+            <div class="section-head chatbot-card-head compact">
+              <div>
+                <h2>Prompt Starter</h2>
+                <p>Mulai pertanyaan lebih cepat.</p>
+              </div>
+            </div>
+            <div class="chatbot-prompt-vault" id="chatbotPromptVault"></div>
+          </article>
+
+          <article class="learning-panel chatbot-side-card chatbot-history-card">
+            <div class="section-head chatbot-card-head compact chatbot-history-head">
+              <div>
+                <h2>Riwayat Chat</h2>
+                <p>Sesi sebelumnya.</p>
+              </div>
+              <button class="btn btn-soft btn-history-clear" type="button" id="chatbotClearHistoryBtn">
+                <i class="fa-solid fa-trash-can"></i> Hapus
+              </button>
+            </div>
+            <div class="chatbot-history-list" id="chatbotHistoryList"></div>
+          </article>
+
+          <article class="learning-panel chatbot-side-card chatbot-trust-card">
+            <div class="section-head chatbot-card-head compact">
+              <div>
+                <h2>Fokus Saat Ini</h2>
+                <p id="chatbotHeroHint">Siap membantu struktur HTML, tag semantik, dan contoh layout awal.</p>
+              </div>
+            </div>
+            <div class="hero-signal-grid">
+              <div class="hero-signal-stat">
+                <span>Topik</span>
+                <strong id="chatbotHeroTopic">HTML Dasar</strong>
+              </div>
+              <div class="hero-signal-stat">
+                <span>Prompt</span>
+                <strong id="chatbotPromptCount">4</strong>
+              </div>
+              <div class="hero-signal-stat">
+                <span>Pesan</span>
+                <strong id="chatbotMessageCount">1</strong>
+              </div>
+              <div class="hero-signal-stat">
+                <span>Riwayat</span>
+                <strong id="chatbotHistoryCount">0</strong>
+              </div>
+            </div>
+          </article>
+        </aside>
+
+        <section class="learning-panel chat-stage">
+          <div class="chat-stage-head">
+            <div>
+              <h2 id="chatbotTopicTitle">Topik: HTML Dasar</h2>
+              <p id="chatbotTopicCopy">Bahas struktur halaman, tag penting, dan contoh penerapan semantik secara runtut.</p>
+            </div>
+            <div class="chat-stage-badges">
+              <span class="summary-chip"><i class="fa-solid fa-compass-drafting"></i> Belajar Terarah</span>
+              <span class="summary-chip"><i class="fa-solid fa-comments"></i> Respons Adaptif</span>
+            </div>
+          </div>
+
+          <div class="chat-thread" id="chatbotThread"></div>
+          <div class="chatbot-suggestion-row" id="chatbotSuggestionRow"></div>
+
+          <form class="chatbot-composer" id="chatbotComposerForm">
+            <label class="chatbot-composer-shell" for="chatbotComposerInput">
+              <div class="chatbot-composer-top">
+                <span class="chatbot-composer-icon"><i class="fa-solid fa-robot"></i></span>
+                <span class="chatbot-composer-label">Tulis pertanyaan coding kamu</span>
+              </div>
+              <textarea id="chatbotComposerInput" placeholder="Contoh: jelaskan kenapa card saya tidak sejajar di Flexbox, lalu beri contoh perbaikannya." rows="1"></textarea>
+              <div class="chatbot-composer-meta">
+                <span>Enter untuk kirim</span>
+                <span>Shift + Enter untuk baris baru</span>
+              </div>
+            </label>
+            <div class="chatbot-composer-actions">
+              <button class="btn btn-soft" type="button" id="chatbotResetBtn">
+                <i class="fa-solid fa-rotate-left"></i> Reset Chat
+              </button>
+              <button class="btn btn-primary" type="submit">
+                <i class="fa-solid fa-paper-plane"></i> Kirim Pertanyaan
+              </button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/content-api-client.js"></script>
+  <script src="../controller/script.js"></script>
+  <script src="../controller/chatbot-siswa.js"></script>
+</body>
+</html>

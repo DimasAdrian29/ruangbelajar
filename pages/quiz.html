@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Digital Informatika | Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+</head>
+<body class="dashboard-page dashboard-siswa modern-learning-dashboard student-feature-page student-quiz-page">
+  <div class="app-shell">
+    <aside class="sidebar learning-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark"><i class="fa-solid fa-code"></i></span>
+        <div>
+          <h2>Modul Digital</h2>
+          <p>Informatika</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard-siswa.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="materi.html"><i class="fa-solid fa-book-open"></i><span>Materi</span></a>
+        <a class="nav-link" href="tugas.html"><i class="fa-solid fa-pen-to-square"></i><span>Tugas</span></a>
+        <a class="nav-link active" href="quiz.html"><i class="fa-solid fa-circle-question"></i><span>Quiz</span></a>
+        <a class="nav-link" href="chatbot.html"><i class="fa-solid fa-robot"></i><span>Chatbot AI</span></a>
+      </nav>
+
+      <div class="sidebar-card level-card">
+        <div class="level-card-head">
+          <span><i class="fa-solid fa-trophy"></i></span>
+          <div>
+            <p>Target Nilai</p>
+            <h3>85+</h3>
+          </div>
+        </div>
+        <div class="progress-track"><span class="progress-fill" style="width: 76%;"></span></div>
+        <p>Ulangi quiz yang belum maksimal untuk menjaga progres belajar.</p>
+        <a class="btn btn-soft" href="#quizList">Mulai Quiz <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <div class="sidebar-card badge-promo-card">
+        <span class="badge-promo-icon"><i class="fa-solid fa-medal"></i></span>
+        <div>
+          <p>Kumpulkan skor tinggi dan buka badge belajar berikutnya.</p>
+          <a href="chatbot.html">Bahas Soal <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content learning-main">
+      <header class="topbar learning-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Quiz Informatika</h1>
+            <p>Latihan dan evaluasi untuk mengukur pemahaman materi yang sudah kamu pelajari.</p>
+          </div>
+        </div>
+
+        <form class="topbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Cari quiz, topik, atau evaluasi..." aria-label="Cari quiz">
+        </form>
+
+        <div class="topbar-right">
+          <button class="notification-btn" type="button" aria-label="Notifikasi">
+            <i class="fa-regular fa-bell"></i>
+            <span></span>
+          </button>
+          <details class="profile-dropdown">
+            <summary class="profile-chip">
+              <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile">
+              <div>
+                <strong>Zidan</strong>
+                <span>Siswa</span>
+              </div>
+              <i class="fa-solid fa-chevron-down profile-caret"></i>
+            </summary>
+            <div class="profile-dropdown-menu always-show-profile">
+              <div class="profile-card">
+                <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile" class="profile-avatar-large">
+                <div class="profile-info">
+                  <strong class="profile-name">Zidan</strong>
+                  <span class="profile-role">Siswa</span>
+                  <span class="profile-email">zidan@email.com</span>
+                </div>
+                <button class="btn btn-danger profile-logout-btn" id="profileLogoutBtnSiswa"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <div class="feature-layout">
+        <section class="learning-primary">
+          <section class="learning-hero feature-hero quiz-feature-hero">
+            <div class="learning-hero-copy">
+              <span class="hero-pill">Evaluasi Belajar</span>
+              <h2>Uji pemahamanmu dan lihat materi mana yang perlu diperkuat.</h2>
+              <p>Mulai quiz aktif dari guru, jawab soal pilihan ganda, lalu gunakan hasilnya untuk menentukan topik belajar berikutnya.</p>
+              <div class="hero-actions">
+                <a href="#quizList" class="btn btn-primary"><i class="fa-solid fa-play"></i> Mulai Latihan</a>
+                <a href="materi.html" class="btn btn-soft">Review Materi</a>
+              </div>
+            </div>
+            <div class="learning-hero-visual" aria-hidden="true">
+              <span class="hero-code-card"><i class="fa-solid fa-circle-question"></i></span>
+              <span class="hero-ui-card"><i class="fa-solid fa-check"></i><i class="fa-solid fa-star"></i></span>
+              <span class="hero-student-avatar"><i class="fa-solid fa-user-graduate"></i></span>
+              <span class="hero-laptop"><i class="fa-solid fa-list-check"></i></span>
+            </div>
+          </section>
+
+          <section class="stats-grid feature-stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon cyan"><i class="fa-solid fa-list-check"></i></div>
+              <div>
+                <p>Quiz tersedia</p>
+                <h3>6</h3>
+                <span>Latihan harian dan evaluasi pekanan</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-file-circle-question"></i></div>
+              <div>
+                <p>Total soal</p>
+                <h3>45</h3>
+                <span>Campuran dasar web dan JavaScript</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon violet"><i class="fa-solid fa-trophy"></i></div>
+              <div>
+                <p>Target nilai</p>
+                <h3>85+</h3>
+                <span>Pertahankan konsistensi skor</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="learning-panel feature-table-panel">
+            <div class="section-head search-head">
+              <div>
+                <h2>Daftar Quiz</h2>
+                <p>Quiz aktif dan latihan yang bisa kamu kerjakan sekarang.</p>
+              </div>
+              <div class="search-inline search-wide">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="quizSearch" type="text" placeholder="Cari quiz, topik, atau status">
+              </div>
+            </div>
+
+            <div class="table-wrap modern-feature-table">
+              <table class="table-quiz">
+                <thead>
+                  <tr>
+                    <th>Judul</th>
+                    <th>Jumlah Soal</th>
+                    <th>Status</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="quizList">
+                  <!-- Data quiz akan dirender oleh JS -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <aside class="learning-rail feature-rail">
+          <section class="learning-panel feature-guide-card">
+            <span class="guide-icon purple"><i class="fa-solid fa-bullseye"></i></span>
+            <h2>Tips Quiz</h2>
+            <ol>
+              <li>Baca pertanyaan pelan-pelan.</li>
+              <li>Jawab yang paling yakin dulu.</li>
+              <li>Catat topik yang masih salah.</li>
+              <li>Bahas ulang dengan Chatbot AI.</li>
+            </ol>
+          </section>
+
+          <section class="learning-panel badge-panel">
+            <div class="section-head compact">
+              <h2>Badge Quiz</h2>
+              <a href="chatbot.html">Bahas</a>
+            </div>
+            <div class="badge-grid topic-badge-grid">
+              <article><span class="badge-token purple"><i class="fa-solid fa-shield-halved"></i></span><p>Quiz Master</p></article>
+              <article><span class="badge-token amber"><i class="fa-solid fa-bolt"></i></span><p>Fast Learner</p></article>
+              <article><span class="badge-token green"><i class="fa-solid fa-check-double"></i></span><p>Accurate</p></article>
+              <article><span class="badge-token orange"><i class="fa-solid fa-fire"></i></span><p>Streak</p></article>
+            </div>
+          </section>
+
+          <section class="learning-panel ai-tip-panel">
+            <p>Setelah Quiz</p>
+            <h2>Bahas jawaban sulit</h2>
+            <p>Gunakan Chatbot AI untuk meminta penjelasan konsep yang belum kamu pahami.</p>
+            <a href="chatbot.html" class="btn btn-primary">Buka Chatbot AI</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/content-api-client.js"></script>
+  <script src="../controller/progress-api-client.js"></script>
+  <script src="../controller/script.js"></script>
+  <script src="../controller/quiz-siswa.js"></script>
+  <script src="../controller/content-page-stats.js"></script>
+</body>
+</html>

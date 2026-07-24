@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: codebuddy_db
+    restart: always
+    environment:
+      # Environment ini akan OTOMATIS membuat database bernama 'codebuddy_app' saat pertama kali jalan
+      MYSQL_ROOT_PASSWORD: password_root_rahasia
+      MYSQL_DATABASE: codebuddy_app
+      MYSQL_USER: codebuddy_user
+      MYSQL_PASSWORD: codebuddy_pass
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: codebuddy_app
+    restart: always
+    ports:
+      # Port 8200 di server lokal kamu akan diarahkan ke port 3000 di dalam container
+      - "8200:3000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy # Menunggu MySQL siap sebelum aplikasi Node.js berjalan
+
+volumes:
+  # Volume agar data database tidak hilang saat container direstart/dihapus
+  db_data:

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Digital Informatika | Dashboard Siswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+</head>
+<body class="dashboard-page dashboard-siswa modern-learning-dashboard">
+  <div class="app-shell">
+    <aside class="sidebar learning-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark"><i class="fa-solid fa-code"></i></span>
+        <div>
+          <h2>Modul Digital</h2>
+          <p>Informatika</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link active" href="dashboard-siswa.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="materi.html"><i class="fa-solid fa-book-open"></i><span>Materi</span></a>
+        <a class="nav-link" href="tugas.html"><i class="fa-solid fa-pen-to-square"></i><span>Tugas</span></a>
+        <a class="nav-link" href="quiz.html"><i class="fa-solid fa-circle-question"></i><span>Quiz</span></a>
+        <a class="nav-link" href="chatbot.html"><i class="fa-solid fa-robot"></i><span>Chatbot AI</span></a>
+      </nav>
+
+      <div class="sidebar-card level-card">
+        <div class="level-card-head">
+          <span><i class="fa-solid fa-book-open-reader"></i></span>
+          <div>
+            <p>Level Kamu</p>
+            <h3>Level 7</h3>
+          </div>
+        </div>
+        <div class="progress-track"><span class="progress-fill" style="width: 71%;"></span></div>
+        <p>850 / 1200 XP</p>
+        <a class="btn btn-soft" href="materi.html">Lihat Detail <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <div class="sidebar-card badge-promo-card">
+        <span class="badge-promo-icon"><i class="fa-solid fa-trophy"></i></span>
+        <div>
+          <p>Konsisten belajar raih badge baru</p>
+          <a href="quiz.html">Lihat Badge <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content learning-main">
+      <header class="topbar learning-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Halo, Zidan</h1>
+            <p>Siap belajar hari ini? Yuk lanjutkan progresmu.</p>
+          </div>
+        </div>
+
+        <form class="topbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Cari materi, tugas, atau topik..." aria-label="Cari materi, tugas, atau topik">
+        </form>
+
+        <div class="topbar-right">
+          <button class="notification-btn" type="button" aria-label="Notifikasi">
+            <i class="fa-regular fa-bell"></i>
+            <span></span>
+          </button>
+          <details class="profile-dropdown">
+            <summary class="profile-chip">
+              <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile">
+              <div>
+                <strong>Zidan</strong>
+                <span>Siswa</span>
+              </div>
+              <i class="fa-solid fa-chevron-down profile-caret"></i>
+            </summary>
+
+            <div class="profile-dropdown-menu always-show-profile">
+              <div class="profile-card">
+                <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile" class="profile-avatar-large">
+                <div class="profile-info">
+                  <strong class="profile-name">Zidan</strong>
+                  <span class="profile-role">Siswa</span>
+                  <span class="profile-email">zidan@email.com</span>
+                </div>
+                <button class="btn btn-danger profile-logout-btn" id="profileLogoutBtnSiswa">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <div class="learning-layout">
+        <section class="learning-primary">
+          <section class="learning-hero student-hero">
+            <div class="learning-hero-copy">
+              <span class="hero-pill">Platform Belajar Informatika</span>
+              <h2>Mulai misi informatika kamu satu bab demi satu bab.</h2>
+              <p>Pelajari materi, kerjakan latihan, diskusi dengan teman, lalu buka bab berikutnya seperti menyelesaikan level belajar.</p>
+              <a href="materi.html" class="btn btn-primary"><i class="fa-solid fa-play"></i> Lanjutkan Belajar</a>
+            </div>
+            <div class="learning-hero-visual" aria-hidden="true">
+              <span class="hero-code-card"><i class="fa-solid fa-code"></i></span>
+              <span class="hero-ui-card"><i class="fa-solid fa-list-check"></i><i class="fa-solid fa-chart-line"></i></span>
+              <span class="hero-student-avatar"><i class="fa-solid fa-user-graduate"></i></span>
+              <span class="hero-laptop"><i class="fa-solid fa-laptop-code"></i></span>
+            </div>
+          </section>
+
+          <section class="learning-panel continue-panel">
+            <div class="section-head">
+              <div>
+                <h2>Lanjutkan Belajar</h2>
+                <p>Topik populer yang bisa kamu buka dari fitur materi, quiz, dan chatbot.</p>
+              </div>
+              <a href="materi.html">Lihat semua</a>
+            </div>
+            <div class="course-strip" id="dashboardRecommendList">
+              <article class="course-card html">
+                <span><i class="fa-brands fa-html5"></i></span>
+                <h3>HTML Dasar</h3>
+                <div><strong>75%</strong><small style="width: 75%;"></small></div>
+              </article>
+              <article class="course-card css">
+                <span><i class="fa-brands fa-css3-alt"></i></span>
+                <h3>CSS Styling</h3>
+                <div><strong>40%</strong><small style="width: 40%;"></small></div>
+              </article>
+              <article class="course-card js">
+                <span><i class="fa-brands fa-js"></i></span>
+                <h3>JavaScript Dasar</h3>
+                <div><strong>20%</strong><small style="width: 20%;"></small></div>
+              </article>
+              <article class="course-card react">
+                <span><i class="fa-brands fa-react"></i></span>
+                <h3>React Basics</h3>
+                <div><strong>10%</strong><small style="width: 10%;"></small></div>
+              </article>
+              <article class="course-card sql">
+                <span><i class="fa-solid fa-database"></i></span>
+                <h3>SQL Dasar</h3>
+                <div><strong>0%</strong><small style="width: 8%;"></small></div>
+              </article>
+            </div>
+          </section>
+
+          <div class="learning-two-col">
+            <section class="learning-panel task-panel">
+              <div class="section-head">
+                <div>
+                  <h2>Tugas Mendatang</h2>
+                  <p id="dashboardDeadlineCopy">Kumpulkan sebelum deadline agar progress kamu tetap aman.</p>
+                </div>
+                <a href="tugas.html" id="dashboardDeadlineLink">Lihat semua</a>
+              </div>
+              <div class="task-list">
+                <article class="task-row">
+                  <span class="task-icon red"><i class="fa-solid fa-calendar-day"></i></span>
+                  <div>
+                    <h3 id="dashboardDeadlineTitle">Tugas Responsive Web</h3>
+                    <p>Deadline: 20 April 2026, 23:59</p>
+                  </div>
+                  <strong>2 hari lagi</strong>
+                </article>
+                <article class="task-row">
+                  <span class="task-icon amber"><i class="fa-solid fa-calendar-check"></i></span>
+                  <div>
+                    <h3>Project Akhir</h3>
+                    <p>Deadline: 5 Mei 2026, 23:59</p>
+                  </div>
+                  <strong>17 hari lagi</strong>
+                </article>
+                <article class="task-row">
+                  <span class="task-icon blue"><i class="fa-solid fa-clipboard-question"></i></span>
+                  <div>
+                    <h3>Quiz JavaScript Dasar</h3>
+                    <p>Deadline: 10 Mei 2026, 23:59</p>
+                  </div>
+                  <strong>22 hari lagi</strong>
+                </article>
+              </div>
+            </section>
+
+            <section class="learning-panel streak-panel">
+              <div class="streak-copy">
+                <p>Streak Belajar</p>
+                <h2>12 <span>hari berturut-turut</span></h2>
+                <div class="streak-days">
+                  <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                </div>
+                <div class="streak-dots">
+                  <i class="fa-solid fa-check"></i><i class="fa-solid fa-check"></i><i class="fa-solid fa-check"></i><i class="fa-solid fa-check"></i><i class="fa-solid fa-check"></i><i></i><i></i>
+                </div>
+                <div class="streak-note">
+                  <strong>Jangan berhenti sekarang.</strong>
+                  <p>Kamu di jalur yang benar.</p>
+                </div>
+              </div>
+              <span class="streak-fire"><i class="fa-solid fa-fire"></i></span>
+            </section>
+          </div>
+
+          <section class="discussion-banner">
+            <div>
+              <h2>Gabung diskusi dan belajar bersama</h2>
+              <p>Tanya, berbagi, dan diskusi dengan asisten belajar agar materi terasa lebih seru.</p>
+            </div>
+            <span><i class="fa-solid fa-comments"></i></span>
+            <a href="chatbot.html" class="btn btn-primary">Gabung Sekarang</a>
+          </section>
+        </section>
+
+        <aside class="learning-rail">
+          <section class="learning-panel progress-panel">
+            <div class="section-head compact">
+              <h2>Progress Belajar</h2>
+              <button type="button">Minggu ini <i class="fa-solid fa-chevron-down"></i></button>
+            </div>
+            <div class="progress-summary">
+              <div class="progress-ring" style="--progress: 76;">
+                <strong>76%</strong>
+                <span>Selesai</span>
+              </div>
+              <div class="progress-metrics">
+                <p><i class="dot blue"></i><span id="dashboardMateriLabel">Materi</span><strong id="dashboardMateriCount">12</strong></p>
+                <p><i class="dot green"></i><span id="dashboardTugasLabel">Tugas</span><strong id="dashboardTugasCount">3</strong></p>
+                <p><i class="dot amber"></i><span id="dashboardQuizLabel">Quiz</span><strong id="dashboardQuizCount">8</strong></p>
+              </div>
+            </div>
+            <p class="progress-message" id="dashboardMateriMeta">Kamu hebat. Pertahankan konsistensimu.</p>
+            <span class="hidden" id="dashboardTugasMeta">3 / 5</span>
+            <span class="hidden" id="dashboardQuizMeta">8 / 10</span>
+          </section>
+
+          <section class="learning-panel activity-panel">
+            <h2>Aktivitas Terbaru</h2>
+            <div class="activity-timeline" id="dashboardActivityList">
+              <article>
+                <span class="activity-icon green"><i class="fa-solid fa-check"></i></span>
+                <div>
+                  <h3>Menyelesaikan materi HTML Dasar</h3>
+                  <p>2 jam lalu</p>
+                </div>
+              </article>
+              <article>
+                <span class="activity-icon blue"><i class="fa-solid fa-file-arrow-up"></i></span>
+                <div>
+                  <h3>Mengumpulkan tugas Responsive Web</h3>
+                  <p>Kemarin</p>
+                </div>
+              </article>
+              <article>
+                <span class="activity-icon violet"><i class="fa-solid fa-circle-question"></i></span>
+                <div>
+                  <h3>Mengerjakan quiz HTML Dasar</h3>
+                  <p>2 hari lalu</p>
+                </div>
+              </article>
+            </div>
+            <a href="materi.html" class="btn btn-soft">Lihat Semua Aktivitas</a>
+          </section>
+
+          <section class="learning-panel badge-panel">
+            <div class="section-head compact">
+              <h2>Badge Terkini</h2>
+              <a href="quiz.html">Lihat semua</a>
+            </div>
+            <div class="badge-grid">
+              <article><span class="badge-token orange"><i class="fa-brands fa-html5"></i></span><p>HTML Hero</p></article>
+              <article><span class="badge-token purple"><i class="fa-solid fa-shield-halved"></i></span><p>Quiz Master</p></article>
+              <article><span class="badge-token green"><i class="fa-solid fa-people-group"></i></span><p>Consistent</p></article>
+              <article><span class="badge-token amber"><i class="fa-solid fa-bolt"></i></span><p>Fast Learner</p></article>
+            </div>
+          </section>
+
+          <section class="learning-panel ai-tip-panel">
+            <p id="dashboardLatihanEyebrow">Rekomendasi AI</p>
+            <h2 id="dashboardLatihanTitle">Latihan DOM Dasar</h2>
+            <p id="dashboardLatihanCopy">Setelah materi HTML dan CSS, topik DOM akan membantu kamu masuk ke tahap interaktif.</p>
+            <a href="chatbot.html" class="btn btn-primary" id="dashboardLatihanLink">Tanya AI</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        const user = JSON.parse(localStorage.getItem('currentUser') || localStorage.getItem('loggedInUser'));
+        if (user && user.role === 'siswa') {
+          const displayName = user.name || user.username || 'Siswa';
+          document.querySelectorAll('.profile-name, .profile-chip strong').forEach(el => el.textContent = displayName);
+          document.querySelectorAll('.topbar-left h1').forEach(el => el.textContent = `Halo, ${displayName}`);
+          document.querySelectorAll('.profile-email').forEach(el => el.textContent = user.email || `${user.username || 'siswa'}@email.com`);
+          document.querySelectorAll('img[alt="User profile"], img.profile-avatar-large, .profile-chip img').forEach(el => {
+            el.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=635bff&color=fff`;
+          });
+          document.querySelectorAll('.profile-role').forEach(el => el.textContent = 'Siswa');
+        }
+      } catch {}
+    });
+  </script>
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/content-api-client.js"></script>
+  <script src="../controller/progress-api-client.js"></script>
+  <script src="../controller/script.js"></script>
+  <script src="../controller/dashboard-siswa.js"></script>
+</body>
+</html>

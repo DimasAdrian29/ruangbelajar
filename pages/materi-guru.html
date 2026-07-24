@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Digital Informatika | Kelola Materi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/materi.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+</head>
+<body class="dashboard-page dashboard-guru modern-learning-dashboard student-feature-page teacher-feature-page teacher-materi-page">
+  <div class="app-shell">
+    <aside class="sidebar learning-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark"><i class="fa-solid fa-code"></i></span>
+        <div>
+          <h2>Modul Digital</h2>
+          <p>Panel Guru</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard-guru.html"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="kelas-guru.html"><i class="fa-solid fa-school"></i><span>Kelas</span></a>
+        <a class="nav-link active" href="materi-guru.html"><i class="fa-solid fa-book-open-reader"></i><span>Materi</span></a>
+        <a class="nav-link" href="tugas-guru.html"><i class="fa-solid fa-file-pen"></i><span>Tugas</span></a>
+        <a class="nav-link" href="quiz-guru.html"><i class="fa-solid fa-list-check"></i><span>Quiz</span></a>
+      </nav>
+
+      <div class="sidebar-card level-card">
+        <div class="level-card-head">
+          <span><i class="fa-solid fa-book-open-reader"></i></span>
+          <div>
+            <p>Materi Kelas</p>
+            <h3>Rancang Topik</h3>
+          </div>
+        </div>
+        <div class="progress-track"><span class="progress-fill" style="width: 74%;"></span></div>
+        <p>Susun modul, file, dan catatan chatbot agar siswa belajar lebih terarah.</p>
+        <button class="btn btn-soft" type="button" data-modal-target="modalMateri">Tambah Materi <i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+      <div class="sidebar-card badge-promo-card">
+        <span class="badge-promo-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+        <div>
+          <p>Upload file atau link agar materi siswa lebih lengkap.</p>
+          <a href="dashboard-guru.html">Dashboard <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content learning-main">
+      <header class="topbar learning-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Manajemen Materi</h1>
+            <p>Unggah materi kurikulum, lampiran, dan catatan AI agar siswa bisa belajar mandiri.</p>
+          </div>
+        </div>
+
+        <form class="topbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Cari materi, sumber, atau topik..." aria-label="Cari materi guru">
+        </form>
+
+        <div class="topbar-right">
+          <button class="btn btn-primary" type="button" data-modal-target="modalMateri">
+            <i class="fa-solid fa-plus"></i> Tambah Materi
+          </button>
+          <details class="profile-dropdown">
+            <summary class="profile-chip">
+              <img src="https://ui-avatars.com/api/?name=Nabila+Guru&background=635bff&color=fff" alt="Profile guru">
+              <div>
+                <strong>Bu Nabila</strong>
+                <span>Guru Coding</span>
+              </div>
+              <i class="fa-solid fa-chevron-down profile-caret"></i>
+            </summary>
+            <div class="profile-dropdown-menu always-show-profile">
+              <div class="profile-card">
+                <img src="https://ui-avatars.com/api/?name=Nabila+Guru&background=635bff&color=fff" alt="Profile guru" class="profile-avatar-large">
+                <div class="profile-info">
+                  <strong class="profile-name">Bu Nabila</strong>
+                  <span class="profile-role">Guru Coding</span>
+                  <span class="profile-email">nabila.guru@email.com</span>
+                </div>
+                <button class="btn btn-danger profile-logout-btn" id="profileLogoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <div class="feature-layout">
+        <section class="learning-primary">
+          <section class="learning-hero feature-hero teacher-materi-hero">
+            <div class="learning-hero-copy">
+              <span class="hero-pill">Materi Guru</span>
+              <h2>Publikasikan materi informatika yang siap dibuka siswa kapan saja.</h2>
+              <p>Materi yang diunggah guru langsung tersedia untuk siswa. Setiap siswa yang membuka materi, mengakses lampiran, atau bertanya ke AI akan memiliki progres belajar.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="button" data-modal-target="modalMateri"><i class="fa-solid fa-plus"></i> Tambah Materi</button>
+                <a href="kelas-guru.html" class="btn btn-soft">Lihat Kelas</a>
+              </div>
+            </div>
+            <div class="learning-hero-visual" aria-hidden="true">
+              <span class="hero-code-card"><i class="fa-solid fa-book-open-reader"></i></span>
+              <span class="hero-ui-card"><i class="fa-solid fa-file-lines"></i><i class="fa-solid fa-link"></i></span>
+              <span class="hero-student-avatar"><i class="fa-solid fa-user-tie"></i></span>
+              <span class="hero-laptop"><i class="fa-solid fa-laptop-file"></i></span>
+            </div>
+          </section>
+
+          <section class="stats-grid feature-stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-book"></i></div>
+              <div>
+                <p>Total materi</p>
+                <h3>24</h3>
+                <span>4 materi baru bulan ini</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon violet"><i class="fa-solid fa-link"></i></div>
+              <div>
+                <p>Sumber eksternal</p>
+                <h3>8</h3>
+                <span>Drive, video, dan referensi web</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon cyan"><i class="fa-solid fa-layer-group"></i></div>
+              <div>
+                <p>Topik aktif</p>
+                <h3>Frontend</h3>
+                <span>HTML, CSS, dan JavaScript dasar</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="learning-panel panel-card feature-table-panel">
+            <div class="section-head">
+              <div>
+                <h2>Daftar Materi</h2>
+                <p>Materi aktif kelas coding yang bisa dibuka siswa.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap modern-feature-table">
+              <table class="table-materi">
+                <thead>
+                  <tr>
+                    <th>Judul</th>
+                    <th>Tanggal</th>
+                    <th>Sumber</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="materiGuruTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <aside class="learning-rail feature-rail">
+          <section class="learning-panel feature-guide-card">
+            <span class="guide-icon blue"><i class="fa-solid fa-route"></i></span>
+            <h2>Checklist Materi</h2>
+            <ol>
+              <li>Pilih topik sesuai kurikulum.</li>
+              <li>Tambahkan ringkasan singkat.</li>
+              <li>Isi catatan AI dengan bahasa sederhana.</li>
+              <li>Lampirkan file atau link pendukung.</li>
+            </ol>
+          </section>
+
+          <section class="learning-panel ai-tip-panel">
+            <p>Catatan Chatbot</p>
+            <h2>Buat AI menjawab sederhana</h2>
+            <p>Catatan untuk chatbot akan dipakai siswa saat bertanya di detail materi, tanpa keluar dari konteks materi.</p>
+            <button class="btn btn-primary" type="button" data-modal-target="modalMateri">Tambah Materi</button>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalMateri">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Form Materi</p>
+          <h2>Tambah / Edit Materi</h2>
+        </div>
+        <button class="modal-close" data-modal-close="modalMateri"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="management-form" id="materiGuruForm">
+        <div class="form-field">
+          <label for="modalJudulMateri">Judul Materi</label>
+          <input id="modalJudulMateri" type="text" placeholder="Contoh: Dasar Algoritma, Flowchart, HTML, MySQL" required>
+        </div>
+        <div class="form-field">
+          <label for="modalDeskripsiMateri">Deskripsi</label>
+          <textarea id="modalDeskripsiMateri" placeholder="Tulis deskripsi singkat materi" required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="modalChatbotContextMateri">Catatan untuk Chatbot Materi</label>
+          <textarea id="modalChatbotContextMateri" placeholder="Tulis poin penting dengan bahasa sederhana. AI siswa akan menjawab dari catatan ini, ringkasan, dan lampiran yang tersedia."></textarea>
+        </div>
+        <div class="form-field">
+          <label for="modalUploadMateri">Upload File Materi</label>
+          <label class="file-upload-card" for="modalUploadMateri">
+            <input id="modalUploadMateri" class="file-upload-input" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip,.rar,.txt">
+            <span class="file-upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+            <span class="file-upload-copy">
+              <strong>Drop file materi di sini atau klik untuk memilih</strong>
+              <span id="fileUploadText">Belum ada file dipilih. Format: PDF, DOCX, PPT, ZIP, TXT. Maks. 2 MB untuk database dan fallback lokal.</span>
+            </span>
+            <span class="file-upload-meta">
+              <span class="upload-badge">Max 2 MB</span>
+              <span class="upload-badge">Materi Kelas</span>
+            </span>
+          </label>
+        </div>
+        <div class="form-field">
+          <label for="modalFileMateri">Atau Lampirkan Link Materi</label>
+          <input id="modalFileMateri" type="url" placeholder="Masukkan link Google Drive, YouTube, atau sumber materi">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft" data-modal-close="modalMateri">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Materi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/materi-pdf-utils.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/content-api-client.js"></script>
+  <script src="../controller/script.js"></script>
+  <script src="../controller/table-search.js"></script>
+  <script src="../controller/content-page-stats.js"></script>
+</body>
+</html>

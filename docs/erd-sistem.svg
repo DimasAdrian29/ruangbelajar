@@ -1,0 +1,307 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1700" viewBox="0 0 2200 1700" role="img" aria-labelledby="title desc">
+  <title id="title">ERD - CodeBuddy Sistem Pembelajaran Coding</title>
+  <desc id="desc">ERD lengkap database codebuddy_app setelah normalisasi tabel di phpMyAdmin.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fff; }
+      .title { font: 700 38px Arial, Helvetica, sans-serif; fill: #000; }
+      .subtitle { font: 700 32px Arial, Helvetica, sans-serif; fill: #000; }
+      .box, .note { fill: #fff; stroke: #000; stroke-width: 1.5; }
+      .dash { fill: #fff; stroke: #000; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .header-line, .key-line, .rel { stroke: #000; stroke-width: 1.4; fill: none; }
+      .table-title { font: 700 18px Arial, Helvetica, sans-serif; fill: #000; }
+      .field { font: 400 16px Arial, Helvetica, sans-serif; fill: #000; }
+      .field-key { font: 700 16px Arial, Helvetica, sans-serif; fill: #000; }
+      .key { font: 400 15px Arial, Helvetica, sans-serif; fill: #000; }
+      .rel-label { font: 400 14px Arial, Helvetica, sans-serif; fill: #000; }
+      .cardinality { font: 700 18px Arial, Helvetica, sans-serif; fill: #000; }
+      .note-title { font: 700 16px Arial, Helvetica, sans-serif; fill: #000; }
+      .note-text { font: 400 15px Arial, Helvetica, sans-serif; fill: #000; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="2200" height="1700"/>
+  <text class="title" x="1100" y="58" text-anchor="middle">ERD - CodeBuddy Sistem Pembelajaran Coding</text>
+  <text class="subtitle" x="1100" y="98" text-anchor="middle">SMK Negeri 5 Pekanbaru</text>
+
+  <g id="roles" transform="translate(70 140)">
+    <rect class="box" x="0" y="0" width="250" height="120" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="250" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="120"/>
+    <text class="table-title" x="125" y="27" text-anchor="middle">ROLES</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_role</text>
+    <text class="key" x="14" y="96">UQ</text><text class="field" x="70" y="96">nama_role</text>
+  </g>
+
+  <g id="users" transform="translate(360 140)">
+    <rect class="box" x="0" y="0" width="350" height="380" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="350" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="380"/>
+    <text class="table-title" x="175" y="27" text-anchor="middle">USERS</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">role_id</text>
+    <text class="key" x="14" y="119">UQ</text><text class="field" x="70" y="119">username</text>
+    <text class="key" x="14" y="144">UQ</text><text class="field" x="70" y="144">email</text>
+    <text class="field" x="70" y="169">name</text>
+    <text class="field" x="70" y="194">password_hash</text>
+    <text class="field" x="70" y="219">role</text>
+    <text class="field" x="70" y="244">jurusan</text>
+    <text class="field" x="70" y="269">kelas</text>
+    <text class="field" x="70" y="294">kelas_handled</text>
+    <text class="field" x="70" y="319">created_at</text>
+    <text class="field" x="70" y="344">updated_at</text>
+  </g>
+
+  <g id="content-items" transform="translate(780 140)">
+    <rect class="box" x="0" y="0" width="360" height="270" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="360" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="270"/>
+    <text class="table-title" x="180" y="27" text-anchor="middle">CONTENT_ITEMS</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">item_type</text>
+    <text class="key" x="14" y="94">PK</text><text class="field-key" x="70" y="94" text-decoration="underline">item_id</text>
+    <text class="field" x="70" y="119">title</text>
+    <text class="field" x="70" y="144">status</text>
+    <text class="field" x="70" y="169">payload</text>
+    <text class="key" x="14" y="194">FK</text><text class="field" x="70" y="194">created_by</text>
+    <text class="field" x="70" y="219">created_at</text>
+    <text class="field" x="70" y="244">updated_at</text>
+  </g>
+
+  <g id="materi" transform="translate(1220 130)">
+    <rect class="box" x="0" y="0" width="370" height="330" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="370" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="330"/>
+    <text class="table-title" x="185" y="27" text-anchor="middle">MATERI</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_materi</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">id_user</text>
+    <text class="field" x="70" y="119">judul</text>
+    <text class="field" x="70" y="144">deskripsi</text>
+    <text class="field" x="70" y="169">kategori</text>
+    <text class="field" x="70" y="194">tingkat</text>
+    <text class="field" x="70" y="219">konten</text>
+    <text class="field" x="70" y="244">sumber, link, file_*</text>
+    <text class="field" x="70" y="269">payload</text>
+    <text class="field" x="70" y="294">tanggal_dibuat</text>
+  </g>
+
+  <g id="konten-materi" transform="translate(1690 150)">
+    <rect class="box" x="0" y="0" width="360" height="280" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="360" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="280"/>
+    <text class="table-title" x="180" y="27" text-anchor="middle">KONTEN_MATERI</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_konten</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">id_materi</text>
+    <text class="field" x="70" y="119">tipe_konten</text>
+    <text class="field" x="70" y="144">judul</text>
+    <text class="field" x="70" y="169">isi</text>
+    <text class="field" x="70" y="194">urutan</text>
+    <text class="field" x="70" y="219">file_url</text>
+    <text class="field" x="70" y="244">kode_contoh</text>
+  </g>
+
+  <g id="student-progress" transform="translate(780 500)">
+    <rect class="box" x="0" y="0" width="390" height="235" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="390" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="235"/>
+    <text class="table-title" x="195" y="27" text-anchor="middle">STUDENT_PROGRESS</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">progress_type + item_id</text>
+    <text class="key" x="14" y="119">FK</text><text class="field" x="70" y="119">student_username</text>
+    <text class="key" x="14" y="144">UQ</text><text class="field" x="70" y="144">student_key + item_id</text>
+    <text class="field" x="70" y="169">student_name</text>
+    <text class="field" x="70" y="194">payload</text>
+    <text class="field" x="70" y="219">created_at, updated_at</text>
+  </g>
+
+  <g id="student-materi-progress" transform="translate(1220 560)">
+    <rect class="box" x="0" y="0" width="400" height="280" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="400" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="280"/>
+    <text class="table-title" x="200" y="27" text-anchor="middle">STUDENT_MATERI_PROGRESS</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_progress</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">id_user</text>
+    <text class="key" x="14" y="119">FK</text><text class="field" x="70" y="119">id_materi</text>
+    <text class="key" x="14" y="144">UQ</text><text class="field" x="70" y="144">student_key + id_materi</text>
+    <text class="field" x="70" y="169">status</text>
+    <text class="field" x="70" y="194">activity_count</text>
+    <text class="field" x="70" y="219">viewed_at, last_activity_at</text>
+    <text class="field" x="70" y="244">payload</text>
+  </g>
+
+  <g id="chat-history" transform="translate(70 610)">
+    <rect class="box" x="0" y="0" width="360" height="260" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="360" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="260"/>
+    <text class="table-title" x="180" y="27" text-anchor="middle">CHAT_HISTORY</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_chat</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">id_user</text>
+    <text class="key" x="14" y="119">FK</text><text class="field" x="70" y="119">id_materi</text>
+    <text class="field" x="70" y="144">session_type</text>
+    <text class="field" x="70" y="169">pesan_user</text>
+    <text class="field" x="70" y="194">pesan_bot</text>
+    <text class="field" x="70" y="219">sumber_referensi</text>
+    <text class="field" x="70" y="244">created_at</text>
+  </g>
+
+  <g id="tugas" transform="translate(360 670)">
+    <rect class="box" x="0" y="0" width="350" height="300" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="350" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="300"/>
+    <text class="table-title" x="175" y="27" text-anchor="middle">TUGAS</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_tugas</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">id_user</text>
+    <text class="field" x="70" y="119">judul</text>
+    <text class="field" x="70" y="144">deskripsi</text>
+    <text class="field" x="70" y="169">deadline_text</text>
+    <text class="field" x="70" y="194">deadline_tanggal, jam</text>
+    <text class="field" x="70" y="219">status</text>
+    <text class="field" x="70" y="244">attachment_file_*</text>
+    <text class="field" x="70" y="269">payload</text>
+  </g>
+
+  <g id="tugas-submissions" transform="translate(780 880)">
+    <rect class="box" x="0" y="0" width="400" height="330" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="400" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="330"/>
+    <text class="table-title" x="200" y="27" text-anchor="middle">TUGAS_SUBMISSIONS</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_submission</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">id_user</text>
+    <text class="key" x="14" y="119">FK</text><text class="field" x="70" y="119">id_tugas</text>
+    <text class="key" x="14" y="144">UQ</text><text class="field" x="70" y="144">student_key + id_tugas</text>
+    <text class="field" x="70" y="169">status</text>
+    <text class="field" x="70" y="194">comment</text>
+    <text class="field" x="70" y="219">file_*</text>
+    <text class="field" x="70" y="244">read_at, submitted_at</text>
+    <text class="field" x="70" y="269">nilai, catatan_guru</text>
+    <text class="field" x="70" y="294">payload</text>
+  </g>
+
+  <g id="quiz" transform="translate(360 1090)">
+    <rect class="box" x="0" y="0" width="350" height="240" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="350" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="240"/>
+    <text class="table-title" x="175" y="27" text-anchor="middle">QUIZ</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_quiz</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">id_user</text>
+    <text class="field" x="70" y="119">judul</text>
+    <text class="field" x="70" y="144">deskripsi</text>
+    <text class="field" x="70" y="169">jumlah_soal</text>
+    <text class="field" x="70" y="194">status</text>
+    <text class="field" x="70" y="219">payload</text>
+  </g>
+
+  <g id="quiz-questions" transform="translate(780 1260)">
+    <rect class="box" x="0" y="0" width="400" height="330" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="400" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="330"/>
+    <text class="table-title" x="200" y="27" text-anchor="middle">QUIZ_QUESTIONS</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_soal</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">id_quiz</text>
+    <text class="field" x="70" y="119">tipe_soal</text>
+    <text class="field" x="70" y="144">pertanyaan</text>
+    <text class="field" x="70" y="169">pilihan_a</text>
+    <text class="field" x="70" y="194">pilihan_b</text>
+    <text class="field" x="70" y="219">pilihan_c</text>
+    <text class="field" x="70" y="244">pilihan_d</text>
+    <text class="field" x="70" y="269">jawaban_benar</text>
+    <text class="field" x="70" y="294">pembahasan, urutan</text>
+  </g>
+
+  <g id="quiz-results" transform="translate(1220 1100)">
+    <rect class="box" x="0" y="0" width="400" height="300" rx="4"/>
+    <line class="header-line" x1="0" y1="42" x2="400" y2="42"/>
+    <line class="key-line" x1="54" y1="42" x2="54" y2="300"/>
+    <text class="table-title" x="200" y="27" text-anchor="middle">QUIZ_RESULTS</text>
+    <text class="key" x="14" y="69">PK</text><text class="field-key" x="70" y="69" text-decoration="underline">id_result</text>
+    <text class="key" x="14" y="94">FK</text><text class="field" x="70" y="94">id_user</text>
+    <text class="key" x="14" y="119">FK</text><text class="field" x="70" y="119">id_quiz</text>
+    <text class="key" x="14" y="144">UQ</text><text class="field" x="70" y="144">student_key + id_quiz</text>
+    <text class="field" x="70" y="169">skor</text>
+    <text class="field" x="70" y="194">correct_count, total_soal</text>
+    <text class="field" x="70" y="219">attempts, status</text>
+    <text class="field" x="70" y="244">started_at, completed_at</text>
+    <text class="field" x="70" y="269">payload</text>
+  </g>
+
+  <g id="legend" transform="translate(1690 520)">
+    <rect class="dash" x="0" y="0" width="390" height="190" rx="4"/>
+    <text class="note-title" x="18" y="30">Keterangan :</text>
+    <text class="note-text" x="18" y="60">PK</text><text class="note-text" x="72" y="60">: Primary Key</text>
+    <text class="note-text" x="18" y="88">FK</text><text class="note-text" x="72" y="88">: Foreign Key</text>
+    <text class="note-text" x="18" y="116">UQ</text><text class="note-text" x="72" y="116">: Unique Key</text>
+    <text class="note-text" x="18" y="144">1</text><text class="note-text" x="72" y="144">: Satu (One)</text>
+    <text class="note-text" x="18" y="172">N</text><text class="note-text" x="72" y="172">: Banyak (Many)</text>
+  </g>
+
+  <g id="explanation" transform="translate(1690 760)">
+    <rect class="dash" x="0" y="0" width="430" height="230" rx="4"/>
+    <text class="note-title" x="18" y="30">Penjelasan :</text>
+    <text class="note-text" x="18" y="62">Guru membuat materi, tugas, dan quiz.</text>
+    <text class="note-text" x="18" y="90">Siswa mempelajari materi, mengumpulkan tugas,</text>
+    <text class="note-text" x="18" y="118">dan mengerjakan quiz.</text>
+    <text class="note-text" x="18" y="146">content_items dan student_progress tetap ada</text>
+    <text class="note-text" x="18" y="174">untuk kompatibilitas API sistem yang sudah dibuat.</text>
+    <text class="note-text" x="18" y="202">Tabel detail dipakai agar ERD phpMyAdmin lengkap.</text>
+  </g>
+
+  <g id="relationships">
+    <path class="rel" d="M320 200 H360" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="330" y="190">1</text><text class="cardinality" x="346" y="220">N</text>
+    <text class="rel-label" x="322" y="176">memiliki</text>
+
+    <path class="rel" d="M710 300 H780" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="725" y="289">1</text><text class="cardinality" x="762" y="324">N</text>
+    <text class="rel-label" x="716" y="276">membuat</text>
+
+    <path class="rel" d="M710 260 C900 260 990 170 1220 170" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="725" y="250">1</text><text class="cardinality" x="1195" y="160">N</text>
+    <text class="rel-label" x="970" y="205">mengelola</text>
+
+    <path class="rel" d="M1590 250 H1690" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="1608" y="239">1</text><text class="cardinality" x="1668" y="274">N</text>
+    <text class="rel-label" x="1624" y="226">memiliki</text>
+
+    <path class="rel" d="M1400 460 V560" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="1412" y="482">1</text><text class="cardinality" x="1412" y="545">N</text>
+    <text class="rel-label" x="1418" y="522">progress</text>
+
+    <path class="rel" d="M710 420 C890 460 1020 560 1220 650" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="720" y="440">1</text><text class="cardinality" x="1200" y="644">N</text>
+    <text class="rel-label" x="950" y="520">dikerjakan</text>
+
+    <path class="rel" d="M1140 290 C1220 360 1040 450 985 500" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="1152" y="304">1</text><text class="cardinality" x="1002" y="490">N</text>
+    <text class="rel-label" x="1070" y="420">progress umum</text>
+
+    <path class="rel" d="M710 740 H780" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="725" y="729">1</text><text class="cardinality" x="762" y="764">N</text>
+    <text class="rel-label" x="720" y="716">mengumpulkan</text>
+
+    <path class="rel" d="M710 830 C830 830 740 960 780 1010" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="718" y="850">1</text><text class="cardinality" x="760" y="1000">N</text>
+    <text class="rel-label" x="720" y="920">submission</text>
+
+    <path class="rel" d="M710 1175 H780 V1260" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="725" y="1164">1</text><text class="cardinality" x="792" y="1244">N</text>
+    <text class="rel-label" x="730" y="1148">memiliki soal</text>
+
+    <path class="rel" d="M710 1210 H1220" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="725" y="1199">1</text><text class="cardinality" x="1198" y="1235">N</text>
+    <text class="rel-label" x="930" y="1190">hasil</text>
+
+    <path class="rel" d="M710 450 C900 820 1020 1030 1220 1180" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="722" y="468">1</text><text class="cardinality" x="1198" y="1168">N</text>
+    <text class="rel-label" x="1020" y="990">mengerjakan quiz</text>
+
+    <path class="rel" d="M360 360 C260 420 260 580 250 610" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="336" y="382">1</text><text class="cardinality" x="260" y="596">N</text>
+    <text class="rel-label" x="248" y="500">chat</text>
+
+    <path class="rel" d="M1220 360 C950 500 590 680 430 700" marker-end="url(#arrow)"/>
+    <text class="cardinality" x="1200" y="356">1</text><text class="cardinality" x="442" y="694">N</text>
+    <text class="rel-label" x="760" y="548">referensi chatbot</text>
+  </g>
+</svg>

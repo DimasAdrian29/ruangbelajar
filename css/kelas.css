@@ -1,0 +1,517 @@
+.stack-layout {
+  display: grid;
+  gap: 24px;
+}
+
+.kelas-hero {
+  margin-bottom: 24px;
+}
+
+.kelas-panel {
+  padding: 24px;
+}
+
+.kelas-head {
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.kelas-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.kelas-search {
+  width: min(360px, 100%);
+}
+
+.kelas-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.kelas-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--text-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.kelas-filter-btn:hover,
+.kelas-filter-btn.is-active {
+  background: linear-gradient(135deg, rgba(6, 122, 193, 0.12), rgba(249, 167, 3, 0.14));
+  border-color: rgba(6, 122, 193, 0.2);
+  color: var(--text-main);
+}
+
+.kelas-board {
+  display: grid;
+  gap: 20px;
+}
+
+.teacher-kelas-page .feature-stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.teacher-kelas-page.student-feature-page .feature-stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kelas-progress-panel {
+  padding: 24px;
+  scroll-margin-top: 120px;
+}
+
+.teacher-kelas-page .kelas-progress-panel.cb-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.kelas-progress-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  align-items: start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kelas-progress-controls .kelas-filter-group {
+  margin-bottom: 0;
+}
+
+.kelas-progress-controls .kelas-search {
+  width: 100%;
+  min-width: 0;
+}
+
+.kelas-quick-panel {
+  padding: 24px;
+}
+
+.kelas-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kelas-quick-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  min-height: 118px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background:
+    radial-gradient(circle at 92% 10%, rgba(37, 99, 235, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 255, 0.94));
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.kelas-quick-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.18);
+  box-shadow: 0 16px 34px rgba(18, 26, 58, 0.09);
+}
+
+.kelas-quick-card > span {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.kelas-quick-card:nth-child(3n + 2) > span {
+  background: linear-gradient(135deg, #6d4aff, #a855f7);
+}
+
+.kelas-quick-card:nth-child(3n) > span {
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+}
+
+.kelas-quick-card p {
+  color: var(--text-muted);
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.kelas-quick-card h3 {
+  margin-top: 4px;
+  color: var(--text-main);
+  font-size: 1.2rem;
+}
+
+.kelas-quick-card small {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+
+.kelas-quick-card.is-empty {
+  grid-column: 1 / -1;
+}
+
+.kelas-progress-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kelas-progress-summary article {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 251, 255, 0.92));
+}
+
+.kelas-progress-summary span {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+}
+
+.kelas-progress-summary article:nth-child(2) span {
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+}
+
+.kelas-progress-summary article:nth-child(3) span {
+  background: linear-gradient(135deg, #6d4aff, #a855f7);
+}
+
+.kelas-progress-summary p {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.kelas-progress-summary strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-main);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.kelas-progress-class-list {
+  display: grid;
+  gap: 18px;
+}
+
+.kelas-progress-class-card {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background:
+    linear-gradient(180deg, rgba(37, 99, 235, 0.035), rgba(255, 255, 255, 0.98)),
+    #ffffff;
+}
+
+.kelas-progress-class-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.kelas-progress-class-head h3 {
+  margin-top: 6px;
+  color: var(--text-main);
+  font-size: 1.15rem;
+}
+
+.kelas-progress-class-head p:not(.eyebrow) {
+  margin-top: 6px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.kelas-progress-class-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.kelas-progress-class-card .table-responsive {
+  box-shadow: none;
+}
+
+.kelas-progress-table-wrap {
+  overflow-x: auto;
+}
+
+.kelas-progress-table {
+  min-width: 900px;
+}
+
+.kelas-progress-table th,
+.kelas-progress-table td {
+  vertical-align: middle;
+}
+
+.kelas-progress-student {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  min-width: 230px;
+}
+
+.kelas-progress-avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  font-weight: 800;
+}
+
+.kelas-progress-student strong,
+.kelas-progress-score strong {
+  color: var(--text-main);
+}
+
+.kelas-progress-student p {
+  margin-top: 4px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.kelas-progress-score {
+  display: grid;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.kelas-progress-score p {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.kelas-progress-quiz-score {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.kelas-progress-bar {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9edf7;
+}
+
+.kelas-progress-bar span {
+  display: block;
+  width: var(--value, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+}
+
+.kelas-progress-total {
+  min-width: 132px;
+}
+
+.kelas-progress-total strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-main);
+  font-size: 1.1rem;
+}
+
+.kelas-progress-total .kelas-progress-bar {
+  height: 10px;
+}
+
+.kelas-progress-table .status-badge.danger {
+  background: rgba(220, 38, 38, 0.1) !important;
+  color: #b91c1c !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+}
+
+.kelas-card {
+  padding: 22px;
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(6, 122, 193, 0.04), rgba(255, 255, 255, 0.96)),
+    #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.kelas-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.kelas-card-head h3 {
+  margin-top: 8px;
+  font-size: 1.24rem;
+  line-height: 1.35;
+}
+
+.kelas-card-subtitle {
+  color: var(--text-soft);
+  line-height: 1.72;
+}
+
+.kelas-card .table-responsive {
+  border-radius: 20px;
+}
+
+.kelas-table td:first-child,
+.kelas-table th:first-child {
+  width: 64px;
+}
+
+.kelas-table td:nth-child(2),
+.kelas-table th:nth-child(2) {
+  width: 42%;
+}
+
+.kelas-table td:nth-child(4),
+.kelas-table th:nth-child(4) {
+  width: 18%;
+}
+
+.kelas-student-name {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kelas-student-name strong {
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.kelas-student-name p {
+  color: var(--text-muted);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.kelas-index {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.kelas-empty {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px dashed rgba(6, 122, 193, 0.2);
+  background: rgba(255, 255, 255, 0.94);
+  text-align: center;
+}
+
+.kelas-empty span {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--brand-gold-soft);
+  color: #b36e00;
+  font-size: 1.15rem;
+}
+
+.kelas-empty h3 {
+  font-size: 1.12rem;
+}
+
+.kelas-empty p {
+  max-width: 560px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+@media (max-width: 980px) {
+  .kelas-head,
+  .kelas-card-head,
+  .kelas-progress-class-head {
+    flex-wrap: wrap;
+  }
+
+  .kelas-progress-class-meta {
+    justify-content: flex-start;
+  }
+
+  .teacher-kelas-page .feature-stats-grid,
+  .teacher-kelas-page.student-feature-page .feature-stats-grid,
+  .kelas-progress-summary,
+  .kelas-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kelas-progress-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .kelas-toolbar,
+  .kelas-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .kelas-panel,
+  .kelas-progress-panel,
+  .kelas-quick-panel,
+  .kelas-card {
+    padding: 18px;
+  }
+
+  .teacher-kelas-page .feature-stats-grid,
+  .teacher-kelas-page.student-feature-page .feature-stats-grid,
+  .kelas-progress-summary,
+  .kelas-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kelas-table {
+    min-width: 680px;
+  }
+}

@@ -1,0 +1,350 @@
+.stack-layout {
+  display: grid;
+  gap: 24px;
+}
+
+.search-head {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.search-head > div:first-child {
+  min-width: min(420px, 100%);
+}
+
+.search-inline.search-wide {
+  width: min(360px, 100%);
+  min-width: min(360px, 100%);
+  margin-left: auto;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.search-inline.search-table {
+  min-width: min(340px, 100%);
+}
+
+.table-wrap {
+  overflow: auto;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(6, 122, 193, 0.04), rgba(255, 255, 255, 0.94)),
+    #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.table-tugas,
+.modern-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+}
+
+.table-tugas th,
+.table-tugas td,
+.modern-table th,
+.modern-table td {
+  padding: 18px 20px;
+  text-align: left;
+  border-bottom: 1px solid rgba(6, 122, 193, 0.08);
+  vertical-align: top;
+}
+
+.table-tugas th,
+.modern-table th {
+  background: linear-gradient(180deg, rgba(6, 122, 193, 0.05), rgba(249, 167, 3, 0.05));
+  color: var(--text-muted);
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.table-tugas tbody tr,
+.modern-table tbody tr {
+  transition: background 0.18s ease;
+}
+
+.table-tugas tbody tr:hover td,
+.modern-table tbody tr:hover td {
+  background: rgba(6, 122, 193, 0.06);
+}
+
+.table-tugas tbody tr:last-child td,
+.modern-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-item {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.table-item strong {
+  font-size: 1.03rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.table-item p {
+  color: var(--text-muted);
+  max-width: 66ch;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+.table-footnote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.table-chip,
+.upload-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.upload-badge {
+  background: var(--brand-gold-soft);
+  border-color: rgba(249, 167, 3, 0.18);
+  color: #b36e00;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+.table-actions-end {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.table-empty {
+  padding: 30px 18px !important;
+  text-align: center !important;
+  color: var(--text-muted);
+}
+
+.table-tugas th:first-child,
+.table-tugas td:first-child,
+.modern-table th:first-child,
+.modern-table td:first-child {
+  min-width: 320px;
+}
+
+.table-tugas td:nth-child(n + 2),
+.modern-table td:nth-child(n + 2) {
+  vertical-align: middle;
+}
+
+.btn-table {
+  min-width: 132px;
+  min-height: 42px;
+  padding: 0 16px;
+}
+
+.empty-state {
+  margin-top: 18px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.management-form {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+.form-field {
+  display: grid;
+  gap: 10px;
+}
+
+.form-field label {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.management-form input,
+.management-form textarea,
+.management-form select {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  outline: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  font: inherit;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.management-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.management-form input::placeholder,
+.management-form textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.management-form input:focus,
+.management-form textarea:focus,
+.management-form select:focus {
+  border-color: rgba(6, 122, 193, 0.32);
+  background: rgba(6, 122, 193, 0.05);
+  box-shadow: 0 0 0 4px rgba(6, 122, 193, 0.1);
+}
+
+.modal-card-wide {
+  width: min(860px, 100%);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.submission-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 24px 0;
+}
+
+.upload-area {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px dashed rgba(249, 167, 3, 0.32);
+  background: rgba(249, 167, 3, 0.08);
+  color: var(--text-soft);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.upload-area i {
+  font-size: 1.4rem;
+  color: #b36e00;
+}
+
+.upload-area.dragover {
+  border-color: rgba(6, 122, 193, 0.34);
+  background: rgba(6, 122, 193, 0.08);
+}
+
+.file-selected {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  font-size: 0.86rem;
+}
+
+.detail-resource-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-note {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(6, 122, 193, 0.18);
+  background: rgba(6, 122, 193, 0.07);
+  color: var(--text-soft);
+}
+
+.detail-note-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: rgba(6, 122, 193, 0.12);
+  color: #067ac1;
+}
+
+.detail-note-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.detail-note-copy strong {
+  color: var(--text-main);
+}
+
+.detail-note-copy p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .search-inline.search-wide,
+  .search-inline.search-table,
+  .table-toolbar {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-inline.search-wide {
+    margin-left: 0;
+  }
+
+  .table-toolbar {
+    margin-bottom: 14px;
+  }
+
+  .table-tugas,
+  .modern-table {
+    min-width: 640px;
+  }
+
+  .table-actions,
+  .modal-actions,
+  .submission-summary {
+    flex-wrap: wrap;
+  }
+
+  .text-right {
+    text-align: left !important;
+  }
+}

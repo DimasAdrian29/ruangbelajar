@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Digital Informatika | Tugas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/tugas.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+</head>
+<body class="dashboard-page dashboard-siswa modern-learning-dashboard student-feature-page student-tugas-page">
+  <div class="app-shell">
+    <aside class="sidebar learning-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark"><i class="fa-solid fa-code"></i></span>
+        <div>
+          <h2>Modul Digital</h2>
+          <p>Informatika</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard-siswa.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="materi.html"><i class="fa-solid fa-book-open"></i><span>Materi</span></a>
+        <a class="nav-link active" href="tugas.html"><i class="fa-solid fa-pen-to-square"></i><span>Tugas</span></a>
+        <a class="nav-link" href="quiz.html"><i class="fa-solid fa-circle-question"></i><span>Quiz</span></a>
+        <a class="nav-link" href="chatbot.html"><i class="fa-solid fa-robot"></i><span>Chatbot AI</span></a>
+      </nav>
+
+      <div class="sidebar-card level-card">
+        <div class="level-card-head">
+          <span><i class="fa-solid fa-clipboard-check"></i></span>
+          <div>
+            <p>Target Minggu Ini</p>
+            <h3>2 tugas aktif</h3>
+          </div>
+        </div>
+        <div class="progress-track"><span class="progress-fill" style="width: 54%;"></span></div>
+        <p>Kerjakan bertahap supaya deadline tidak menumpuk.</p>
+        <a class="btn btn-soft" href="#tugasList">Lihat Tugas <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <div class="sidebar-card badge-promo-card">
+        <span class="badge-promo-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+        <div>
+          <p>Kumpulkan file tugas langsung dari halaman ini.</p>
+          <a href="materi.html">Review Materi <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content learning-main">
+      <header class="topbar learning-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Tugas Siswa</h1>
+            <p>Pantau instruksi, deadline, status, dan kumpulkan tugas dari satu tempat.</p>
+          </div>
+        </div>
+
+        <form class="topbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Cari tugas, deadline, atau project..." aria-label="Cari tugas">
+        </form>
+
+        <div class="topbar-right">
+          <button class="notification-btn" type="button" aria-label="Notifikasi">
+            <i class="fa-regular fa-bell"></i>
+            <span></span>
+          </button>
+          <details class="profile-dropdown">
+            <summary class="profile-chip">
+              <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile">
+              <div>
+                <strong>Zidan</strong>
+                <span>Siswa</span>
+              </div>
+              <i class="fa-solid fa-chevron-down profile-caret"></i>
+            </summary>
+            <div class="profile-dropdown-menu always-show-profile">
+              <div class="profile-card">
+                <img src="https://ui-avatars.com/api/?name=Zidan&background=635bff&color=fff" alt="User profile" class="profile-avatar-large">
+                <div class="profile-info">
+                  <strong class="profile-name">Zidan</strong>
+                  <span class="profile-role">Siswa</span>
+                  <span class="profile-email">zidan@email.com</span>
+                </div>
+                <button class="btn btn-danger profile-logout-btn" id="profileLogoutBtnSiswa"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <div class="feature-layout">
+        <section class="learning-primary">
+          <section class="learning-hero feature-hero tugas-feature-hero">
+            <div class="learning-hero-copy">
+              <span class="hero-pill">Misi Tugas</span>
+              <h2>Selesaikan tugas seperti menyelesaikan level belajar.</h2>
+              <p>Cek instruksi dari guru, lihat deadline terdekat, unggah file, dan pastikan semua pengumpulan tercatat dengan rapi.</p>
+              <div class="hero-actions">
+                <a href="#tugasList" class="btn btn-primary"><i class="fa-solid fa-clipboard-list"></i> Cek Daftar Tugas</a>
+                <a href="chatbot.html" class="btn btn-soft">Tanya Chatbot AI</a>
+              </div>
+            </div>
+            <div class="learning-hero-visual" aria-hidden="true">
+              <span class="hero-code-card"><i class="fa-solid fa-file-pen"></i></span>
+              <span class="hero-ui-card"><i class="fa-solid fa-calendar-days"></i><i class="fa-solid fa-upload"></i></span>
+              <span class="hero-student-avatar"><i class="fa-solid fa-user-graduate"></i></span>
+              <span class="hero-laptop"><i class="fa-solid fa-laptop-file"></i></span>
+            </div>
+          </section>
+
+          <section class="stats-grid feature-stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon violet"><i class="fa-solid fa-file-lines"></i></div>
+              <div>
+                <p>Tugas aktif</p>
+                <h3>4</h3>
+                <span>Perlu dijaga ritme pengerjaannya</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon sunset"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <p>Deadline terdekat</p>
+                <h3>20 Apr</h3>
+                <span>Landing Page Responsive</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon cyan"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <div>
+                <p>Status pengumpulan</p>
+                <h3>2</h3>
+                <span>Tugas sudah pernah dikumpulkan</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="learning-panel feature-table-panel">
+            <div class="section-head search-head">
+              <div>
+                <h2>Daftar Tugas</h2>
+                <p>Tugas aktif yang perlu kamu selesaikan.</p>
+              </div>
+              <div class="search-inline search-wide">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="tugasSearch" type="text" placeholder="Cari tugas, deadline, atau status">
+              </div>
+            </div>
+
+            <div class="table-wrap modern-feature-table">
+              <table class="table-tugas">
+                <thead>
+                  <tr>
+                    <th>Judul</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tugasList">
+                  <!-- Data tugas akan dirender oleh JS -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <aside class="learning-rail feature-rail">
+          <section class="learning-panel feature-guide-card">
+            <span class="guide-icon amber"><i class="fa-solid fa-list-check"></i></span>
+            <h2>Strategi Tugas</h2>
+            <ol>
+              <li>Baca instruksi sampai selesai.</li>
+              <li>Cek deadline dan pecah tugas jadi bagian kecil.</li>
+              <li>Upload file yang benar.</li>
+              <li>Simpan bukti pengumpulan.</li>
+            </ol>
+          </section>
+
+          <section class="learning-panel task-focus-card">
+            <h2>Prioritas Hari Ini</h2>
+            <div class="mini-priority-list">
+              <article>
+                <span class="task-icon red"><i class="fa-solid fa-fire"></i></span>
+                <div>
+                  <h3>Deadline dekat</h3>
+                  <p>Kerjakan tugas dengan label aktif lebih dulu.</p>
+                </div>
+              </article>
+              <article>
+                <span class="task-icon blue"><i class="fa-solid fa-comment-dots"></i></span>
+                <div>
+                  <h3>Butuh bantuan?</h3>
+                  <p>Gunakan Chatbot AI untuk memahami instruksi.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="learning-panel ai-tip-panel">
+            <p>Chatbot AI</p>
+            <h2>Bingung instruksi?</h2>
+            <p>Tanyakan cara memecah tugas, ide struktur kode, atau debugging sebelum dikumpulkan.</p>
+            <a href="chatbot.html" class="btn btn-primary">Tanya Sekarang</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/content-api-client.js"></script>
+  <script src="../controller/progress-api-client.js"></script>
+  <script src="../controller/script.js"></script>
+  <script src="../controller/tugas-siswa.js"></script>
+  <script src="../controller/content-page-stats.js"></script>
+</body>
+</html>

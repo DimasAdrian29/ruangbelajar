@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Digital Informatika | Kelas Guru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/kelas.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+</head>
+<body class="dashboard-page dashboard-guru modern-learning-dashboard student-feature-page teacher-feature-page teacher-kelas-page">
+  <div class="app-shell">
+    <aside class="sidebar learning-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark"><i class="fa-solid fa-code"></i></span>
+        <div>
+          <h2>Modul Digital</h2>
+          <p>Panel Guru</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard-guru.html"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a class="nav-link active" href="kelas-guru.html"><i class="fa-solid fa-school"></i><span>Kelas</span></a>
+        <a class="nav-link" href="materi-guru.html"><i class="fa-solid fa-book-open-reader"></i><span>Materi</span></a>
+        <a class="nav-link" href="tugas-guru.html"><i class="fa-solid fa-file-pen"></i><span>Tugas</span></a>
+        <a class="nav-link" href="quiz-guru.html"><i class="fa-solid fa-list-check"></i><span>Quiz</span></a>
+      </nav>
+
+      <div class="sidebar-card level-card">
+        <div class="level-card-head">
+          <span><i class="fa-solid fa-users-viewfinder"></i></span>
+          <div>
+            <p>Data Jurusan</p>
+            <h3 id="kelasSidebarTitle">Pantau progress siswa</h3>
+          </div>
+        </div>
+        <div class="progress-track"><span class="progress-fill" style="width: 82%;"></span></div>
+        <p id="kelasSidebarCopy">Progress siswa ditampilkan sesuai jurusan guru yang sedang login.</p>
+        <a class="btn btn-soft" href="dashboard-guru.html">Dashboard <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <div class="sidebar-card badge-promo-card">
+        <span class="badge-promo-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+        <div>
+          <p>Gunakan progress siswa untuk menentukan materi, tugas, dan evaluasi berikutnya.</p>
+          <a href="materi-guru.html">Kelola Materi <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content learning-main">
+      <header class="topbar learning-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Progress Siswa</h1>
+            <p>Pantau capaian materi, tugas, dan quiz siswa dari satu tampilan.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="notification-btn" type="button" aria-label="Notifikasi">
+            <i class="fa-regular fa-bell"></i>
+            <span></span>
+          </button>
+          <details class="profile-dropdown">
+            <summary class="profile-chip">
+              <img src="https://ui-avatars.com/api/?name=Nabila+Guru&background=635bff&color=fff" alt="Profile guru">
+              <div>
+                <strong>Bu Nabila</strong>
+                <span>Guru Coding</span>
+              </div>
+              <i class="fa-solid fa-chevron-down profile-caret"></i>
+            </summary>
+            <div class="profile-dropdown-menu always-show-profile">
+              <div class="profile-card">
+                <img src="https://ui-avatars.com/api/?name=Nabila+Guru&background=635bff&color=fff" alt="Profile guru" class="profile-avatar-large">
+                <div class="profile-info">
+                  <strong class="profile-name">Bu Nabila</strong>
+                  <span class="profile-role">Guru Coding</span>
+                  <span class="profile-email">nabila.guru@email.com</span>
+                </div>
+                <button class="btn btn-danger profile-logout-btn" id="profileLogoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <div class="feature-layout">
+        <section class="learning-primary">
+          <section class="learning-hero feature-hero teacher-kelas-hero">
+            <div class="learning-hero-copy">
+              <span class="hero-pill">Progress Siswa</span>
+              <h2 id="kelasHeroTitle">Pantau progress belajar siswa per kelas.</h2>
+              <p id="kelasHeroCopy">Semua capaian materi, tugas, dan quiz ditampilkan sesuai jurusan guru yang sedang login.</p>
+              <div class="hero-actions">
+                <a href="#kelasProgressBoard" class="btn btn-primary"><i class="fa-solid fa-chart-line"></i> Lihat Progress</a>
+                <a href="materi-guru.html" class="btn btn-soft">Kelola Materi</a>
+              </div>
+            </div>
+            <div class="learning-hero-visual" aria-hidden="true">
+              <span class="hero-code-card"><i class="fa-solid fa-school"></i></span>
+              <span class="hero-ui-card"><i class="fa-solid fa-user-check"></i><i class="fa-solid fa-chart-line"></i></span>
+              <span class="hero-student-avatar"><i class="fa-solid fa-user-tie"></i></span>
+              <span class="hero-laptop"><i class="fa-solid fa-laptop-file"></i></span>
+            </div>
+          </section>
+
+          <section class="stats-grid feature-stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-building-columns"></i></div>
+              <div>
+                <p>Jurusan aktif</p>
+                <h3 id="kelasJurusanValue">RPL</h3>
+                <span id="kelasJurusanMeta">Data mengikuti akun guru yang login</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon violet"><i class="fa-solid fa-layer-group"></i></div>
+              <div>
+                <p>Kelas terpantau</p>
+                <h3 id="kelasTotalKelas">0</h3>
+                <span id="kelasTotalKelasMeta">Belum ada kelas yang terhubung</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon cyan"><i class="fa-solid fa-user-group"></i></div>
+              <div>
+                <p>Total siswa</p>
+                <h3 id="kelasTotalSiswa">0</h3>
+                <span id="kelasTotalSiswaMeta">Belum ada siswa di jurusan ini</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon sunset"><i class="fa-solid fa-chart-simple"></i></div>
+              <div>
+                <p>Rata-rata progress</p>
+                <h3 id="kelasAverageProgress">0%</h3>
+                <span id="kelasAverageProgressMeta">Menunggu aktivitas siswa</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="learning-panel panel-card kelas-progress-panel" id="kelasProgressBoard">
+            <div class="section-head kelas-head">
+              <div>
+                <h2>Progress Siswa Per Kelas</h2>
+                <p>Guru bisa melihat capaian materi, pengumpulan tugas, dan skor quiz setiap siswa.</p>
+              </div>
+              <span class="summary-chip" id="kelasProgressUpdated"><i class="fa-regular fa-clock"></i> Data lokal</span>
+            </div>
+
+            <div class="kelas-progress-controls">
+              <div class="kelas-filter-group" id="kelasFilterGroup"></div>
+              <div class="search-inline kelas-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="kelasSearch" type="text" placeholder="Cari siswa atau username">
+              </div>
+            </div>
+
+            <div class="kelas-progress-summary" id="kelasProgressSummary"></div>
+
+            <div class="kelas-progress-class-list" id="kelasProgressClassList"></div>
+          </section>
+        </section>
+
+        <aside class="learning-rail feature-rail">
+          <section class="learning-panel feature-guide-card">
+            <span class="guide-icon blue"><i class="fa-solid fa-route"></i></span>
+            <h2>Alur Pantauan</h2>
+            <ol>
+              <li>Cek ringkasan progress.</li>
+              <li>Perhatikan siswa yang butuh bimbingan.</li>
+              <li>Lihat capaian materi, tugas, dan quiz.</li>
+              <li>Lanjutkan ke materi atau tugas.</li>
+            </ol>
+          </section>
+
+          <section class="learning-panel badge-panel">
+            <div class="section-head compact">
+              <h2>Aksi Cepat</h2>
+              <a href="dashboard-guru.html">Ringkas</a>
+            </div>
+            <div class="teacher-focus-list">
+              <article>
+                <span class="badge-token purple"><i class="fa-solid fa-book-open-reader"></i></span>
+                <div>
+                  <h3>Materi</h3>
+                  <p>Publikasikan modul baru.</p>
+                </div>
+              </article>
+              <article>
+                <span class="badge-token amber"><i class="fa-solid fa-file-pen"></i></span>
+                <div>
+                  <h3>Tugas</h3>
+                  <p>Berikan latihan terarah.</p>
+                </div>
+              </article>
+              <article>
+                <span class="badge-token green"><i class="fa-solid fa-list-check"></i></span>
+                <div>
+                  <h3>Quiz</h3>
+                  <p>Ukur pemahaman siswa.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="learning-panel ai-tip-panel">
+            <p>Insight Guru</p>
+            <h2>Pantau progress sebelum membuat tugas</h2>
+            <p>Gunakan capaian siswa untuk menyesuaikan bobot tugas dan materi berikutnya.</p>
+            <a href="tugas-guru.html" class="btn btn-primary">Buat Tugas</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/auth-client.js"></script>
+  <script src="../controller/demo-users.js"></script>
+  <script src="../controller/content-api-client.js"></script>
+  <script src="../controller/progress-api-client.js"></script>
+  <script src="../controller/script.js"></script>
+  <script src="../controller/kelas-guru.js"></script>
+</body>
+</html>

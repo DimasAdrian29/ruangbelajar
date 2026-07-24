@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Ruang Belajar</title>
+
+  <link rel="stylesheet" href="../css/register.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="register-page">
+  <div class="auth-shell">
+    <section class="auth-visual">
+      <div class="visual-top-icon">
+        <i class="fa-solid fa-school-flag"></i>
+      </div>
+
+      <p class="visual-label">Pendidikan Bermutu untuk Semua</p>
+
+      <h1>Buat akun dan mulai pembelajaran digital dengan alur yang lebih tertata.</h1>
+      <p class="visual-copy">
+        Daftar sebagai siswa atau guru untuk mengakses materi, mengelola
+        pembelajaran, mengerjakan tugas, dan memakai pendamping belajar digital dalam satu portal.
+      </p>
+
+      <div class="visual-metrics" aria-label="Ringkasan fitur portal">
+        <span><strong>Akun</strong> Siswa & guru</span>
+        <span><strong>Kelas</strong> Sesuai jurusan</span>
+        <span><strong>Data</strong> Masuk database</span>
+      </div>
+
+      <div class="visual-features">
+        <article class="visual-feature">
+          <div class="feature-icon">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h3>Belajar Terstruktur</h3>
+          <p>Akses materi, tugas, quiz, dan pembahasan digital dengan alur belajar yang rapi.</p>
+        </article>
+
+        <article class="visual-feature">
+          <div class="feature-icon">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <h3>Panel Sesuai Peran</h3>
+          <p>Tampilan dashboard otomatis menyesuaikan kebutuhan siswa maupun guru.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="auth-panel auth-panel-scroll">
+      <div class="panel-menu">
+        <i class="fa-solid fa-ellipsis"></i>
+      </div>
+
+      <div class="panel-header">
+        <i class="fa-solid fa-building-columns"></i>
+        <span>Portal Pembelajaran</span>
+      </div>
+
+      <h2>Register Akun</h2>
+      <p class="panel-copy">Isi data akun sesuai peran. Untuk guru, akses kelas akan disiapkan otomatis.</p>
+
+      <form id="registerForm" class="auth-form">
+        <div class="role-switch">
+          <button type="button" class="role-btn active" data-role="siswa">Siswa</button>
+          <button type="button" class="role-btn" data-role="guru">Guru</button>
+        </div>
+
+        <label class="form-label" for="registerName">Nama Lengkap</label>
+        <div class="input-group">
+          <span class="input-icon">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <input
+            type="text"
+            id="registerName"
+            name="registerName"
+            placeholder="Masukkan nama lengkap"
+            required
+          >
+        </div>
+
+        <label class="form-label" for="registerUsername">Username</label>
+        <div class="input-group">
+          <span class="input-icon">
+            <i class="fa-solid fa-at"></i>
+          </span>
+          <input
+            type="text"
+            id="registerUsername"
+            name="registerUsername"
+            placeholder="Buat username unik"
+            required
+          >
+        </div>
+
+        <label class="form-label" for="registerPassword">Password</label>
+        <div class="input-group">
+          <span class="input-icon">
+            <i class="fa-solid fa-lock"></i>
+          </span>
+          <input
+            type="password"
+            id="registerPassword"
+            name="registerPassword"
+            placeholder="Masukkan password"
+            required
+          >
+          <button
+            type="button"
+            class="input-action toggle-password"
+            data-target="registerPassword"
+            aria-label="Tampilkan password"
+            aria-pressed="false"
+          >
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+
+        <label class="form-label" for="registerJurusan">Jurusan</label>
+        <div class="custom-select" data-placeholder="Pilih jurusan">
+          <input type="hidden" id="registerJurusan" name="registerJurusan">
+          <button
+            type="button"
+            class="custom-select-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+          >
+            <span class="input-icon">
+              <i class="fa-solid fa-building-columns"></i>
+            </span>
+            <span class="custom-select-value is-placeholder">Pilih jurusan</span>
+            <span class="input-action select-caret" aria-hidden="true">
+              <i class="fa-solid fa-chevron-down"></i>
+            </span>
+          </button>
+          <div class="custom-select-menu" role="listbox">
+            <button type="button" class="custom-select-option" data-value="RPL">Rekayasa Perangkat Lunak</button>
+            <button type="button" class="custom-select-option" data-value="TKJ">Teknik Komputer Jaringan</button>
+            <button type="button" class="custom-select-option" data-value="MM">Multimedia</button>
+            <button type="button" class="custom-select-option" data-value="AKL">Akuntansi</button>
+            <button type="button" class="custom-select-option" data-value="OTKP">OTKP</button>
+          </div>
+        </div>
+
+        <div class="role-aware-field" id="kelasFieldGroup">
+          <label class="form-label" for="registerKelas">Kelas</label>
+          <div class="custom-select" data-placeholder="Pilih kelas">
+            <input type="hidden" id="registerKelas" name="registerKelas">
+            <button
+              type="button"
+              class="custom-select-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              <span class="input-icon">
+                <i class="fa-solid fa-users"></i>
+              </span>
+              <span class="custom-select-value is-placeholder">Pilih kelas</span>
+              <span class="input-action select-caret" aria-hidden="true">
+                <i class="fa-solid fa-chevron-down"></i>
+              </span>
+            </button>
+            <div class="custom-select-menu" role="listbox">
+              <button type="button" class="custom-select-option" data-value="X.A">Kelas X.A</button>
+              <button type="button" class="custom-select-option" data-value="X.B">Kelas X.B</button>
+              <button type="button" class="custom-select-option" data-value="X.C">Kelas X.C</button>
+              <button type="button" class="custom-select-option" data-value="XI.A">Kelas XI.A</button>
+              <button type="button" class="custom-select-option" data-value="XI.B">Kelas XI.B</button>
+              <button type="button" class="custom-select-option" data-value="XI.C">Kelas XI.C</button>
+              <button type="button" class="custom-select-option" data-value="XII.A">Kelas XII.A</button>
+              <button type="button" class="custom-select-option" data-value="XII.B">Kelas XII.B</button>
+              <button type="button" class="custom-select-option" data-value="XII.C">Kelas XII.C</button>
+            </div>
+          </div>
+          <p class="role-helper-note" id="guruKelasAutoNote" hidden>
+            Untuk akun guru, akses kelas otomatis mencakup Kelas X.A sampai XII.C.
+          </p>
+        </div>
+
+        <button class="submit-btn" type="submit">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Daftar Sekarang</span>
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Sudah punya akun? <a href="login.html">Login di sini</a>
+      </p>
+    </section>
+  </div>
+
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/auth-client.js"></script>
+  <script src="../controller/demo-users.js"></script>
+  <script src="../controller/controller-register.js"></script>
+</body>
+</html>

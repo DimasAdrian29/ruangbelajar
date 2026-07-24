@@ -1,0 +1,24 @@
+{
+  "name": "proyek-akhir",
+  "version": "1.0.0",
+  "description": "Proyek akhir web statis dengan live server",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node scripts/dev.js",
+    "check": "node scripts/check-syntax.js",
+    "setup:db": "node backend/scripts/init-db.js",
+    "migrate:erd": "node backend/scripts/migrate-normalized-erd.js",
+    "start:frontend": "npx live-server --port=8000 --open=pages/login.html",
+    "start:backend": "node backend/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mysql2": "^3.22.1"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

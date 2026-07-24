@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Digital Informatika | Dashboard Guru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+</head>
+<body class="dashboard-page dashboard-guru modern-learning-dashboard teacher-learning-dashboard">
+  <div class="app-shell">
+    <aside class="sidebar learning-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark"><i class="fa-solid fa-code"></i></span>
+        <div>
+          <h2>Modul Digital</h2>
+          <p>Panel Guru</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link active" href="dashboard-guru.html"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="kelas-guru.html"><i class="fa-solid fa-school"></i><span>Kelas</span></a>
+        <a class="nav-link" href="materi-guru.html"><i class="fa-solid fa-book-open-reader"></i><span>Materi</span></a>
+        <a class="nav-link" href="tugas-guru.html"><i class="fa-solid fa-file-pen"></i><span>Tugas</span></a>
+        <a class="nav-link" href="quiz-guru.html"><i class="fa-solid fa-list-check"></i><span>Quiz</span></a>
+      </nav>
+
+      <div class="sidebar-card level-card">
+        <div class="level-card-head">
+          <span><i class="fa-solid fa-users-viewfinder"></i></span>
+          <div>
+            <p>Kelas Aktif</p>
+            <h3 id="teacherSidebarClassTitle">Monitoring Kelas</h3>
+          </div>
+        </div>
+        <div class="progress-track"><span class="progress-fill" id="teacherSidebarProgressFill" style="width: 0%;"></span></div>
+        <p id="teacherSidebarProgressText">0% aktivitas kelas terpantau</p>
+        <a class="btn btn-soft" href="kelas-guru.html">Lihat Kelas <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <div class="sidebar-card badge-promo-card">
+        <span class="badge-promo-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+        <div>
+          <p>Kelola materi, tugas, dan quiz dari satu tempat.</p>
+          <a href="materi-guru.html">Kelola Materi <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content learning-main">
+      <header class="topbar learning-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Selamat datang, Bu Nabila</h1>
+            <p>Pantau kelas, publikasi materi, dan evaluasi siswa hari ini.</p>
+          </div>
+        </div>
+
+        <form class="topbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Cari siswa, materi, tugas, atau quiz..." aria-label="Cari siswa, materi, tugas, atau quiz">
+        </form>
+
+        <div class="topbar-right">
+          <button class="notification-btn" type="button" aria-label="Notifikasi">
+            <i class="fa-regular fa-bell"></i>
+            <span></span>
+          </button>
+          <details class="profile-dropdown">
+            <summary class="profile-chip">
+              <img src="https://ui-avatars.com/api/?name=Nabila+Guru&background=635bff&color=fff" alt="Profile guru">
+              <div>
+                <strong>Bu Nabila</strong>
+                <span>Guru Coding</span>
+              </div>
+              <i class="fa-solid fa-chevron-down profile-caret"></i>
+            </summary>
+
+            <div class="profile-dropdown-menu always-show-profile">
+              <div class="profile-card">
+                <img src="https://ui-avatars.com/api/?name=Nabila+Guru&background=635bff&color=fff" alt="Profile guru" class="profile-avatar-large">
+                <div class="profile-info">
+                  <strong class="profile-name">Bu Nabila</strong>
+                  <span class="profile-role">Guru Coding</span>
+                  <span class="profile-email">nabila.guru@email.com</span>
+                </div>
+                <button class="btn btn-danger profile-logout-btn" id="profileLogoutBtn">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <div class="learning-layout">
+        <section class="learning-primary">
+          <section class="learning-hero teacher-hero">
+            <div class="learning-hero-copy">
+              <span class="hero-pill">Ruang Guru Informatika</span>
+              <h2>Kelola misi belajar siswa dari satu dashboard modern.</h2>
+              <p>Atur materi, tugas, quiz, dan pantau perkembangan kelas dengan tampilan yang lebih dekat dengan kebiasaan digital siswa saat ini.</p>
+              <div class="hero-actions">
+                <a href="materi-guru.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Kelola Materi</a>
+                <a href="kelas-guru.html#kelasProgressBoard" class="btn btn-soft">Lihat Progress</a>
+              </div>
+            </div>
+            <div class="learning-hero-visual" aria-hidden="true">
+              <span class="hero-code-card"><i class="fa-solid fa-chalkboard-user"></i></span>
+              <span class="hero-ui-card"><i class="fa-solid fa-user-check"></i><i class="fa-solid fa-chart-simple"></i></span>
+              <span class="hero-student-avatar"><i class="fa-solid fa-user-tie"></i></span>
+              <span class="hero-laptop"><i class="fa-solid fa-laptop-file"></i></span>
+            </div>
+          </section>
+
+          <section class="stats-grid stats-grid-four teacher-stat-strip">
+            <article class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-book"></i></div>
+              <div>
+                <p>Total Materi</p>
+                <h3 id="teacherTotalMateriStat">0</h3>
+                <span id="teacherTotalMateriMeta">Materi aktif di web</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon violet"><i class="fa-solid fa-file-lines"></i></div>
+              <div>
+                <p>Total Tugas</p>
+                <h3 id="teacherTotalTugasStat">0</h3>
+                <span id="teacherTotalTugasMeta">Tugas aktif di web</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon cyan"><i class="fa-solid fa-circle-question"></i></div>
+              <div>
+                <p>Total Quiz</p>
+                <h3 id="teacherTotalQuizStat">0</h3>
+                <span id="teacherTotalQuizMeta">Quiz aktif di web</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon sunset"><i class="fa-solid fa-user-group"></i></div>
+              <div>
+                <p>Total Siswa</p>
+                <h3 id="teacherTotalStudentStat">0</h3>
+                <span id="teacherTotalStudentMetaStat">Aktivitas kelas terpantau</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="learning-panel teacher-overview-card">
+            <div class="section-head">
+              <div>
+                <h2 id="teacherOverviewTitle">Sebaran siswa jurusan Anda</h2>
+                <p>Ringkasan kelas yang terhubung dengan akun guru.</p>
+              </div>
+              <a href="kelas-guru.html">Lihat semua kelas</a>
+            </div>
+
+            <div class="teacher-overview">
+              <div class="teacher-overview-summary">
+                <span class="teacher-overview-icon"><i class="fa-solid fa-user-graduate"></i></span>
+                <div>
+                  <strong id="teacherStudentTotal">0 siswa</strong>
+                  <p id="teacherStudentMeta">Data siswa mengikuti jurusan dan kelas yang terhubung ke akun guru.</p>
+                </div>
+              </div>
+
+              <div class="teacher-class-grid" id="teacherClassGrid"></div>
+
+              <div class="teacher-student-preview">
+                <div class="teacher-student-preview-head">
+                  <div>
+                    <p class="eyebrow">Preview Siswa</p>
+                    <h3>Siswa yang tampil lebih dulu</h3>
+                  </div>
+                  <span class="summary-chip" id="teacherClassTotalChip"><i class="fa-solid fa-layer-group"></i> 0 kelas</span>
+                </div>
+                <div class="teacher-student-list" id="teacherStudentPreviewList"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="learning-panel teacher-management-panel">
+            <div class="section-head">
+              <div>
+                <h2>Kelola Pembelajaran</h2>
+                <p>Akses cepat ke fitur guru yang sudah ada.</p>
+              </div>
+            </div>
+            <div class="teacher-action-grid">
+              <a href="materi-guru.html" class="teacher-action-card">
+                <span class="blue"><i class="fa-solid fa-book-open-reader"></i></span>
+                <div>
+                  <h3>Materi</h3>
+                  <p>Publikasikan modul dan bahan ajar.</p>
+                </div>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="tugas-guru.html" class="teacher-action-card">
+                <span class="amber"><i class="fa-solid fa-file-pen"></i></span>
+                <div>
+                  <h3>Tugas</h3>
+                  <p>Buat instruksi dan pantau pengumpulan.</p>
+                </div>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="quiz-guru.html" class="teacher-action-card">
+                <span class="violet"><i class="fa-solid fa-list-check"></i></span>
+                <div>
+                  <h3>Quiz</h3>
+                  <p>Susun evaluasi pemahaman siswa.</p>
+                </div>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </section>
+        </section>
+
+        <aside class="learning-rail">
+          <section class="learning-panel progress-panel teacher-progress-panel">
+            <div class="section-head compact">
+              <h2>Progress Kelas</h2>
+              <button type="button" id="teacherProgressScopeButton">Data aktif <i class="fa-solid fa-chevron-down"></i></button>
+            </div>
+            <div class="progress-summary">
+              <div class="progress-ring teacher-ring" id="teacherClassProgressRing" style="--progress: 0;">
+                <strong id="teacherClassProgressPercent">0%</strong>
+                <span id="teacherClassProgressStatus">Belum aktif</span>
+              </div>
+              <div class="progress-metrics">
+                <p><i class="dot blue"></i><span>Materi</span><strong id="teacherProgressMateriCount">0</strong></p>
+                <p><i class="dot green"></i><span>Tugas</span><strong id="teacherProgressTugasCount">0</strong></p>
+                <p><i class="dot amber"></i><span>Quiz</span><strong id="teacherProgressQuizCount">0</strong></p>
+              </div>
+            </div>
+            <p class="progress-message" id="teacherClassProgressMessage">Progress kelas akan mengikuti data siswa, materi, tugas, dan quiz di web.</p>
+            <a href="kelas-guru.html#kelasProgressBoard" class="btn btn-soft">Lihat Progress Siswa</a>
+          </section>
+
+          <section class="learning-panel activity-panel">
+            <h2>Aktivitas Terbaru</h2>
+            <div class="activity-timeline">
+              <article>
+                <span class="activity-icon green"><i class="fa-solid fa-check"></i></span>
+                <div>
+                  <h3>Materi JavaScript DOM dipublikasikan</h3>
+                  <p>2 jam lalu</p>
+                </div>
+              </article>
+              <article>
+                <span class="activity-icon blue"><i class="fa-solid fa-file-arrow-up"></i></span>
+                <div>
+                  <h3>21 siswa mengumpulkan Mini Project</h3>
+                  <p>Kemarin</p>
+                </div>
+              </article>
+              <article>
+                <span class="activity-icon violet"><i class="fa-solid fa-circle-question"></i></span>
+                <div>
+                  <h3>Quiz Responsive Web selesai dikerjakan</h3>
+                  <p>2 hari lalu</p>
+                </div>
+              </article>
+            </div>
+            <a href="tugas-guru.html" class="btn btn-soft">Lihat Pengumpulan</a>
+          </section>
+
+          <section class="learning-panel badge-panel">
+            <div class="section-head compact">
+              <h2>Fokus Guru</h2>
+              <a href="dashboard-guru.html">Ringkas</a>
+            </div>
+            <div class="teacher-focus-list">
+              <article>
+                <span class="badge-token purple"><i class="fa-solid fa-clipboard-check"></i></span>
+                <div>
+                  <h3>Review 13 tugas</h3>
+                  <p>Utamakan feedback project.</p>
+                </div>
+              </article>
+              <article>
+                <span class="badge-token green"><i class="fa-solid fa-chart-line"></i></span>
+                <div>
+                  <h3>Nilai quiz menurun</h3>
+                  <p>Perkuat topik JavaScript dasar.</p>
+                </div>
+              </article>
+              <article>
+                <span class="badge-token amber"><i class="fa-solid fa-lightbulb"></i></span>
+                <div>
+                  <h3>Siapkan Fetch API</h3>
+                  <p>Materi lanjutan minggu depan.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="learning-panel ai-tip-panel">
+            <p>Quick Insight</p>
+            <h2>Pembelajaran lebih terarah</h2>
+            <p>Gunakan data materi, tugas, dan quiz untuk menentukan topik remedial siswa.</p>
+            <a href="kelas-guru.html#kelasProgressBoard" class="btn btn-primary">Pantau Progress</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      function getStoredUser() {
+        try {
+          return JSON.parse(localStorage.getItem('currentUser') || localStorage.getItem('loggedInUser'));
+        } catch {
+          return null;
+        }
+      }
+
+      const user = getStoredUser();
+      if (user && user.role === 'guru') {
+        const displayName = user.name || user.username || 'Guru';
+        document.querySelectorAll('.profile-name, .profile-chip strong').forEach(el => el.textContent = displayName);
+        document.querySelectorAll('.topbar-left h1').forEach(el => el.textContent = `Selamat datang, ${displayName}`);
+        document.querySelectorAll('.profile-email').forEach(el => el.textContent = user.email || `${user.username || 'guru'}@email.com`);
+        document.querySelectorAll('img[alt="Profile guru"], img.profile-avatar-large, .profile-chip img').forEach(el => {
+          el.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=635bff&color=fff`;
+        });
+        const kelasHandled = Array.isArray(user.kelasHandled) && user.kelasHandled.length
+          ? user.kelasHandled.join(', ')
+          : (user.kelas || '-');
+        document.querySelectorAll('.profile-role').forEach(el => el.textContent = `Guru ${user.jurusan || 'Coding'} - ${kelasHandled}`);
+      }
+
+      try {
+        const activeUser = getStoredUser();
+        if (!activeUser || activeUser.role !== 'guru') return;
+
+        const jurusanLabelMap = {
+          RPL: 'Rekayasa Perangkat Lunak',
+          TKJ: 'Teknik Komputer Jaringan',
+          MM: 'Multimedia',
+          AKL: 'Akuntansi',
+          OTKP: 'Otomatisasi Tata Kelola Perkantoran'
+        };
+        const classGroups = {
+          X: ['X.A', 'X.B', 'X.C'],
+          XI: ['XI.A', 'XI.B', 'XI.C'],
+          XII: ['XII.A', 'XII.B', 'XII.C']
+        };
+        const classOrder = Object.fromEntries(Object.values(classGroups).flat().map((kelas, index) => [kelas, index]));
+        const normalizeClassLabel = value => String(value || '').trim().toUpperCase();
+        const expandClassLabel = value => {
+          const normalizedValue = normalizeClassLabel(value);
+          if (!normalizedValue) return [];
+          return classGroups[normalizedValue] || [normalizedValue];
+        };
+        const classMatchesTeacher = (studentClass, handledClasses) => {
+          const normalizedClass = normalizeClassLabel(studentClass);
+          if (!handledClasses.length) return true;
+          if (handledClasses.includes(normalizedClass)) return true;
+          return expandClassLabel(normalizedClass).some(item => handledClasses.includes(item));
+        };
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        const kelasHandled = Array.isArray(activeUser.kelasHandled) && activeUser.kelasHandled.length
+          ? [...new Set(activeUser.kelasHandled.flatMap(expandClassLabel))]
+          : (typeof activeUser.kelas === 'string'
+              ? [...new Set(activeUser.kelas.split(',').flatMap(expandClassLabel))]
+              : []);
+        const siswaList = users
+          .filter(item => item.role === 'siswa' && item.jurusan === activeUser.jurusan && classMatchesTeacher(item.kelas, kelasHandled))
+          .sort((left, right) => {
+            const classGap = (classOrder[normalizeClassLabel(left.kelas)] ?? 999) - (classOrder[normalizeClassLabel(right.kelas)] ?? 999);
+            if (classGap !== 0) return classGap;
+            return String(left.name || '').localeCompare(String(right.name || ''), 'id');
+          });
+
+        const overviewTitle = document.getElementById('teacherOverviewTitle');
+        const studentTotal = document.getElementById('teacherStudentTotal');
+        const studentMeta = document.getElementById('teacherStudentMeta');
+        const classGrid = document.getElementById('teacherClassGrid');
+        const studentPreviewList = document.getElementById('teacherStudentPreviewList');
+        const classTotalChip = document.getElementById('teacherClassTotalChip');
+        const totalStudentStat = document.getElementById('teacherTotalStudentStat');
+        if (!classGrid || !studentPreviewList || !studentTotal || !studentMeta) return;
+
+        const allClasses = kelasHandled.length
+          ? kelasHandled
+          : [...new Set(siswaList.map(siswa => normalizeClassLabel(siswa.kelas)).filter(Boolean))];
+        const sortedClasses = allClasses.sort((left, right) => {
+          const classGap = (classOrder[left] ?? 999) - (classOrder[right] ?? 999);
+          if (classGap !== 0) return classGap;
+          return String(left).localeCompare(String(right), 'id');
+        });
+
+        if (overviewTitle) {
+          overviewTitle.textContent = `Sebaran siswa ${jurusanLabelMap[activeUser.jurusan] || activeUser.jurusan || 'jurusan Anda'}`;
+        }
+        studentTotal.textContent = `${siswaList.length} siswa`;
+        studentMeta.textContent = sortedClasses.length
+          ? `Tersebar di ${sortedClasses.length} subkelas yang terhubung ke akun guru.`
+          : 'Belum ada subkelas yang terhubung ke akun guru.';
+        if (classTotalChip) classTotalChip.innerHTML = `<i class="fa-solid fa-layer-group"></i> ${sortedClasses.length} kelas`;
+        if (totalStudentStat) totalStudentStat.textContent = siswaList.length;
+
+        if (!siswaList.length) {
+          classGrid.innerHTML = `
+            <div class="teacher-empty-state">
+              <i class="fa-solid fa-user-group"></i>
+              <strong>Belum ada siswa di jurusan ini</strong>
+              <p>Data siswa akan muncul setelah siswa mendaftar dengan jurusan dan kelas yang sesuai.</p>
+            </div>
+          `;
+          studentPreviewList.innerHTML = '';
+          return;
+        }
+
+        classGrid.innerHTML = sortedClasses.map(kelas => {
+          const total = siswaList.filter(siswa => normalizeClassLabel(siswa.kelas) === kelas).length;
+          const percentage = siswaList.length ? Math.round((total / siswaList.length) * 100) : 0;
+          return `
+            <article class="teacher-class-card">
+              <div>
+                <span>Kelas</span>
+                <strong>${kelas}</strong>
+              </div>
+              <p>${total} siswa</p>
+              <div class="teacher-class-track"><span style="width: ${percentage}%;"></span></div>
+            </article>
+          `;
+        }).join('');
+
+        studentPreviewList.innerHTML = siswaList.slice(0, 5).map(siswa => `
+          <article class="teacher-student-item">
+            <div class="teacher-student-avatar">${String(siswa.name || siswa.username || '-').trim().charAt(0).toUpperCase() || '-'}</div>
+            <div>
+              <strong>${siswa.name || '-'}</strong>
+              <p>${siswa.username || '-'} | ${jurusanLabelMap[siswa.jurusan] || siswa.jurusan || '-'} | Kelas ${siswa.kelas || '-'}</p>
+            </div>
+            <span class="status-badge info">${siswa.kelas || '-'}</span>
+          </article>
+        `).join('');
+      } catch {}
+    });
+  </script>
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/auth-client.js"></script>
+  <script src="../controller/demo-users.js"></script>
+  <script src="../controller/content-api-client.js"></script>
+  <script src="../controller/progress-api-client.js"></script>
+  <script src="../controller/script.js"></script>
+  <script src="../controller/statistik-guru.js"></script>
+</body>
+</html>

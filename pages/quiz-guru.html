@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Digital Informatika | Kelola Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+  <link rel="stylesheet" href="../css/ui-feedback.css">
+</head>
+<body class="dashboard-page dashboard-guru modern-learning-dashboard student-feature-page teacher-feature-page teacher-quiz-page">
+  <div class="app-shell">
+    <aside class="sidebar learning-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark"><i class="fa-solid fa-code"></i></span>
+        <div>
+          <h2>Modul Digital</h2>
+          <p>Panel Guru</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="dashboard-guru.html"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="kelas-guru.html"><i class="fa-solid fa-school"></i><span>Kelas</span></a>
+        <a class="nav-link" href="materi-guru.html"><i class="fa-solid fa-book-open-reader"></i><span>Materi</span></a>
+        <a class="nav-link" href="tugas-guru.html"><i class="fa-solid fa-file-pen"></i><span>Tugas</span></a>
+        <a class="nav-link active" href="quiz-guru.html"><i class="fa-solid fa-list-check"></i><span>Quiz</span></a>
+      </nav>
+
+      <div class="sidebar-card level-card">
+        <div class="level-card-head">
+          <span><i class="fa-solid fa-list-check"></i></span>
+          <div>
+            <p>Evaluasi Belajar</p>
+            <h3>Bank Soal</h3>
+          </div>
+        </div>
+        <div class="progress-track"><span class="progress-fill" style="width: 78%;"></span></div>
+        <p>Bangun quiz ringkas untuk mengukur pemahaman setiap topik.</p>
+        <button class="btn btn-soft" type="button" data-modal-target="modalQuiz">Buat Quiz <i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+      <div class="sidebar-card badge-promo-card">
+        <span class="badge-promo-icon"><i class="fa-solid fa-circle-question"></i></span>
+        <div>
+          <p>Susun soal bertahap agar evaluasi siswa lebih terukur.</p>
+          <a href="materi-guru.html">Review Materi <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content learning-main">
+      <header class="topbar learning-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1>Kelola Quiz</h1>
+            <p>Bangun evaluasi pembelajaran yang singkat, jelas, dan mudah dikerjakan siswa.</p>
+          </div>
+        </div>
+
+        <form class="topbar-search" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Cari quiz, jumlah soal, atau status..." aria-label="Cari quiz guru">
+        </form>
+
+        <div class="topbar-right">
+          <button class="btn btn-primary" type="button" data-modal-target="modalQuiz">
+            <i class="fa-solid fa-plus"></i> Buat Quiz
+          </button>
+          <details class="profile-dropdown">
+            <summary class="profile-chip">
+              <img src="https://ui-avatars.com/api/?name=Nabila+Guru&background=635bff&color=fff" alt="Profile guru">
+              <div>
+                <strong>Bu Nabila</strong>
+                <span>Guru Coding</span>
+              </div>
+              <i class="fa-solid fa-chevron-down profile-caret"></i>
+            </summary>
+            <div class="profile-dropdown-menu always-show-profile">
+              <div class="profile-card">
+                <img src="https://ui-avatars.com/api/?name=Nabila+Guru&background=635bff&color=fff" alt="Profile guru" class="profile-avatar-large">
+                <div class="profile-info">
+                  <strong class="profile-name">Bu Nabila</strong>
+                  <span class="profile-role">Guru Coding</span>
+                  <span class="profile-email">nabila.guru@email.com</span>
+                </div>
+                <button class="btn btn-danger profile-logout-btn" id="profileLogoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <div class="feature-layout">
+        <section class="learning-primary">
+          <section class="learning-hero feature-hero teacher-quiz-hero">
+            <div class="learning-hero-copy">
+              <span class="hero-pill">Quiz Guru</span>
+              <h2>Susun evaluasi yang terasa modern dan tetap mudah dikelola.</h2>
+              <p>Buat quiz pilihan ganda, tambah soal sesuai kebutuhan, lalu pantau daftar evaluasi aktif untuk siswa.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="button" data-modal-target="modalQuiz"><i class="fa-solid fa-plus"></i> Buat Quiz</button>
+                <a href="tugas-guru.html" class="btn btn-soft">Kelola Tugas</a>
+              </div>
+            </div>
+            <div class="learning-hero-visual" aria-hidden="true">
+              <span class="hero-code-card"><i class="fa-solid fa-list-check"></i></span>
+              <span class="hero-ui-card"><i class="fa-solid fa-check"></i><i class="fa-solid fa-star"></i></span>
+              <span class="hero-student-avatar"><i class="fa-solid fa-user-tie"></i></span>
+              <span class="hero-laptop"><i class="fa-solid fa-clipboard-question"></i></span>
+            </div>
+          </section>
+
+          <section class="stats-grid feature-stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon cyan"><i class="fa-solid fa-list-check"></i></div>
+              <div>
+                <p>Quiz aktif</p>
+                <h3>5</h3>
+                <span>Siap dibagikan ke siswa</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-circle-question"></i></div>
+              <div>
+                <p>Bank soal</p>
+                <h3>48</h3>
+                <span>Siap dipakai ulang per topik</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon sunset"><i class="fa-solid fa-chart-line"></i></div>
+              <div>
+                <p>Fokus evaluasi</p>
+                <h3>DOM</h3>
+                <span>Nilai rata-rata masih bisa ditingkatkan</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="learning-panel panel-card feature-table-panel">
+            <div class="section-head">
+              <div>
+                <h2>Daftar Quiz</h2>
+                <p>Quiz aktif dan arsip evaluasi kelas.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap modern-feature-table">
+              <table class="table-quiz">
+                <thead>
+                  <tr>
+                    <th>Judul</th>
+                    <th>Jumlah Soal</th>
+                    <th>Status</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="quizGuruTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <aside class="learning-rail feature-rail">
+          <section class="learning-panel feature-guide-card">
+            <span class="guide-icon purple"><i class="fa-solid fa-bullseye"></i></span>
+            <h2>Checklist Quiz</h2>
+            <ol>
+              <li>Tentukan topik yang diuji.</li>
+              <li>Tulis pertanyaan singkat dan jelas.</li>
+              <li>Isi pilihan jawaban lengkap.</li>
+              <li>Tentukan jawaban benar sebelum simpan.</li>
+            </ol>
+          </section>
+
+          <section class="learning-panel ai-tip-panel">
+            <p>Evaluasi Kelas</p>
+            <h2>Ukur pemahaman per topik</h2>
+            <p>Gunakan quiz untuk melihat materi mana yang perlu direview ulang bersama siswa.</p>
+            <button class="btn btn-primary" type="button" data-modal-target="modalQuiz">Buat Quiz Baru</button>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalQuiz">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Form Quiz</p>
+          <h2>Buat / Edit Quiz</h2>
+        </div>
+        <button class="modal-close" data-modal-close="modalQuiz"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="management-form" id="quizGuruForm">
+        <div class="form-field">
+          <label for="modalJudulQuiz">Judul Quiz</label>
+          <input id="modalJudulQuiz" type="text" placeholder="Masukkan judul quiz" required>
+        </div>
+        <div class="form-field">
+          <label for="modalStatusQuiz">Status Quiz</label>
+          <select id="modalStatusQuiz">
+            <option value="Aktif">Aktif</option>
+            <option value="Terpublikasi">Terpublikasi</option>
+            <option value="Draft">Draft</option>
+            <option value="Revisi">Revisi</option>
+          </select>
+        </div>
+        <div class="section-head compact-head">
+          <div>
+            <p class="eyebrow">Daftar Soal</p>
+            <h2>Susun pertanyaan quiz</h2>
+          </div>
+          <button type="button" class="btn btn-soft" id="addQuestionBtn">
+            <i class="fa-solid fa-plus"></i> Tambah Soal Lagi
+          </button>
+        </div>
+
+        <div class="question-builder-list" id="questionBuilderList">
+          <article class="question-builder-card" data-question-card>
+            <div class="question-card-head">
+              <h3>Soal 1</h3>
+            </div>
+            <div class="form-field">
+              <label for="modalPertanyaanQuiz1">Pertanyaan</label>
+              <textarea id="modalPertanyaanQuiz1" name="question_1" placeholder="Masukkan pertanyaan quiz"></textarea>
+            </div>
+            <div class="option-grid">
+              <div class="form-field">
+                <label for="modalPilihanA1">Pilihan A</label>
+                <input id="modalPilihanA1" name="option_a_1" type="text" placeholder="Pilihan A">
+              </div>
+              <div class="form-field">
+                <label for="modalPilihanB1">Pilihan B</label>
+                <input id="modalPilihanB1" name="option_b_1" type="text" placeholder="Pilihan B">
+              </div>
+              <div class="form-field">
+                <label for="modalPilihanC1">Pilihan C</label>
+                <input id="modalPilihanC1" name="option_c_1" type="text" placeholder="Pilihan C">
+              </div>
+              <div class="form-field">
+                <label for="modalPilihanD1">Pilihan D</label>
+                <input id="modalPilihanD1" name="option_d_1" type="text" placeholder="Pilihan D">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="modalJawabanBenar1">Jawaban Benar</label>
+              <select id="modalJawabanBenar1" name="correct_answer_1">
+                <option value="">Pilih jawaban benar</option>
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+                <option>D</option>
+              </select>
+            </div>
+          </article>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft" data-modal-close="modalQuiz">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../controller/ui-feedback.js"></script>
+  <script src="../controller/api-config.js"></script>
+  <script src="../controller/content-api-client.js"></script>
+  <script src="../controller/script.js"></script>
+  <script src="../controller/table-search.js"></script>
+  <script src="../controller/content-page-stats.js"></script>
+</body>
+</html>
